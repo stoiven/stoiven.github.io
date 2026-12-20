@@ -4,36 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Steven Cruz</title>
-<meta name="description" content="Steven Cruz's projects and tools.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Steven Cruz. Based in San Francisco. A few things I've built and use myself.">
+<meta property="og:title" content="Steven Cruz">
+<meta property="og:image" content="https://stoiven.com/avatar.jpg">
+<link rel="icon" href="avatar.jpg">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#3d5a66,#9fc3d0);--card:light-dark(#ffffff,#0b2f3d);--line:light-dark(#b8d6e0,#1d4a5a);--pink:#ff2e7e}
+:root{color-scheme:light dark;--bg:light-dark(#fafafa,#212121);--ink:light-dark(#212121,#dadada);--soft:light-dark(#5f6368,#a3a3a3);--card:light-dark(#ffffff,#2a2a2a);--line:light-dark(#e3e3e3,#363636);--accent:#ff2e7e}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1;width:100%;max-width:880px;margin:0 auto;padding:clamp(40px,8vw,96px) max(5vw,20px) 48px}
-h1{font:500 clamp(40px,7vw,72px)/1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;margin:0}
-h1 span{color:var(--pink)}
-.lede{color:var(--soft);font-size:clamp(18px,2.2vw,21px);max-width:38ch;margin:18px 0 0}
-h2{font:500 14px "Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin:64px 0 16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:clamp(40px,9vh,96px) 20px 56px}
+.hero{text-align:center}
+.avatar{width:clamp(150px,22vw,200px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;margin:0 auto 26px;box-shadow:0 0 0 4px var(--card)}
+h1{font-size:clamp(34px,5vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+.lede{font-size:clamp(18px,2.2vw,21px);font-weight:600;color:var(--soft);margin:14px auto 0;max-width:34ch}
+.social{display:flex;justify-content:center;gap:26px;margin-top:28px;padding:0;list-style:none}
+.social a{color:var(--ink);display:block;opacity:.85;transition:opacity .15s,transform .15s}
+.social a:hover{opacity:1;transform:translateY(-2px)}
+.social a:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+.social svg{width:34px;height:34px;display:block;fill:currentColor}
+h2{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);margin:72px 0 16px;text-align:center}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-a.card{display:block;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--pink);border-radius:6px;padding:20px 22px;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
-a.card:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.card b{display:block;font:500 22px/1.2 "Space Grotesk",sans-serif;margin-bottom:6px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.card b{display:block;font-size:20px;line-height:1.25;margin-bottom:6px}
 .card p{margin:0;color:var(--soft);font-size:15px}
-.card .go{display:inline-block;margin-top:14px;font-weight:600;font-size:15px}
-footer{max-width:880px;width:100%;margin:0 auto;padding:24px max(5vw,20px) 40px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.card .go{display:inline-block;margin-top:14px;font-weight:600;font-size:15px;color:var(--accent)}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:24px 20px 40px}
 footer a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <main>
-<h1>Steven Cruz<span>.</span></h1>
-<p class="lede">Based in San Francisco. A few things I've built and use myself.</p>
+<section class="hero">
+<img class="avatar" src="avatar.jpg" alt="Steven Cruz" width="200" height="200">
+<h1>Steven Cruz</h1>
+<p class="lede">Based in San Francisco. A few things I've built and use myself. Enjoy!</p>
+<ul class="social">
+<li><a href="https://github.com/stoiven" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
+<li><a href="https://www.linkedin.com/in/stevenkcruz/" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
+<li><a href="mailto:hello@stoiven.com" aria-label="Email hello@stoiven.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm.4 2L12 12.6 21.6 6H2.4ZM22 7.9l-9.43 6.5a1 1 0 0 1-1.14 0L2 7.9V18h20V7.9Z"/></svg></a></li>
+</ul>
+</section>
 
-<h2>Tools</h2>
+<h2>Projects</h2>
 <div class="cards">
 <a class="card" href="retirement-planner/">
 <b>Retirement Balance Forecast</b>
@@ -42,8 +58,6 @@ footer a{color:inherit}
 </a>
 </div>
 </main>
-<footer>
-<a href="https://github.com/stoiven">github.com/stoiven</a>
-</footer>
+<footer>© 2026 Steven Cruz · <a href="mailto:hello@stoiven.com">hello@stoiven.com</a></footer>
 </body>
 </html>
