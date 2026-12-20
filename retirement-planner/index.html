@@ -132,20 +132,20 @@ h1,h2,h3{color:#fff4d4}
 <p class="note ca-note"><b>Built for California.</b> State income tax, health insurance prices and the default home, rent and school costs use California and Bay Area figures. If you live elsewhere, set state tax to "None" in Advanced for a no-tax state; other states are planned for a later version.</p>
 <div class="seg seg2 modes" id="seg-mode"><button data-mode="simple">Simple<small>a few questions</small></button><button data-mode="advanced">Advanced<small>every setting</small></button></div>
 <div class="fields">
-<label>Birth year<input type="number" inputmode="numeric" id="f-by" min="1940" max="2008" step="1"></label>
-<label>Cash and savings accounts<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-cash"></span></label>
-<label>Taxable brokerage<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-taxable"></span></label>
+<label>Birth year<small>sets your age today</small><input type="number" inputmode="numeric" id="f-by" min="1940" max="2008" step="1"></label>
+<label>Cash and savings accounts<small>checking, savings and CDs</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-cash"></span></label>
+<label>Taxable brokerage<small>regular investing account</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-taxable"></span></label>
 <label class="adv">Taxable cost basis<small>what you paid in; the rest is gain</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-basis"></span></label>
-<label>401(k)s and traditional IRAs<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-deferred"></span></label>
-<label>Roth IRAs<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-roth"></span></label>
-<label>HSAs<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-hsa"></span></label>
+<label>401(k)s and traditional IRAs<small>pre-tax retirement accounts</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-deferred"></span></label>
+<label>Roth IRAs<small>include any Roth 401(k)</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-roth"></span></label>
+<label>HSAs<small>health savings accounts</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-hsa"></span></label>
 <label class="adv">401(k) contributions a year<small>part of your savings</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-k401"></span></label>
 <label class="adv">Employer 401(k) match a year<small>on top of your savings</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-match"></span></label>
-<label class="adv">Roth IRA contributions a year<small>part of your savings; $7,500 limit in 2026</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-rc"></span></label>
-<label class="adv">HSA contributions a year<small>part of your savings; $4,400, or $8,750 family</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-hsac"></span></label>
-<label class="adv">Rent you pay a year<small>part of your spending; stops if you buy a home</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-rent"></span></label>
+<label class="adv">Roth IRA contributions a year<small>part of savings; $7,500 limit</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-rc"></span></label>
+<label class="adv">HSA contributions a year<small>part of savings; $4,400 limit</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-hsac"></span></label>
+<label class="adv">Rent you pay a year<small>stops if you buy a home</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-rent"></span></label>
 <label class="adv">Pay a year, before tax<small>for Social Security, raises and tax</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pay"></span></label>
-<label class="adv">Your Social Security at 67, a year<small>from ssa.gov; leave 0 to estimate it from your pay</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-ssown"></span></label>
+<label class="adv">Your Social Security at 67, a year<small>from ssa.gov; 0 to estimate</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-ssown"></span></label>
 <label class="adv">Partner's Social Security at 67, a year<small>from their statement; 0 if none</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pss"></span></label>
 </div>
 <p class="note" id="nw"></p>
