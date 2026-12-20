@@ -30,19 +30,23 @@ h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
 .kpi b{display:block;font:500 clamp(24px,3vw,34px)/1.1 "Space Grotesk",sans-serif;white-space:nowrap}
 .kpi span{color:var(--soft);font-size:14px}
 .kpi.hot{border-color:var(--pink)}
-.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:26px}
-.fig{position:relative;min-height:420px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.main{margin-top:26px}
+.fig{position:relative;min-height:460px;background:var(--card);border:1px solid var(--line);border-radius:6px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font:13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:var(--card);stroke-width:4px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--soft)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:16px;align-self:start}
+.panel{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.pcol{display:flex;flex-direction:column;gap:20px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.grp h3{font:500 19px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.01em;margin:0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.grp.key{border-top:3px solid var(--pink)}
 .ctl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}
 .ctl label output{font-variant-numeric:tabular-nums;white-space:nowrap}
 input[type=range]{width:100%;height:44px;accent-color:var(--pink)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px 16px;margin-top:14px}
 .fields label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500}
-.fields input{font:500 16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
+.fields input{margin-top:auto;font:500 16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
 .fields small{color:var(--soft);font-weight:400}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px}
 .seg button,.btn{font:500 15px Inter,sans-serif;min-height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px;cursor:pointer}
@@ -81,6 +85,7 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 6em 5.5em}.row .bar{grid-column:1/-1;grid-row:2}}
 .seg2{grid-template-columns:1fr 1fr}
+#seg-h,#seg-sl,#seg-ss{grid-template-columns:repeat(4,1fr)}
 .src{font-size:14px;color:var(--soft)}.src a{color:inherit}
 .ink .src{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
 .topnav{padding:16px max(5vw,16px) 0}.topnav a{color:var(--soft);font-size:14px;font-weight:500;text-decoration:none}.topnav a:hover{color:var(--ink)}
@@ -118,7 +123,28 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <div class="bridge" id="bridge"></div>
 </div>
 <div class="panel">
+<div class="pcol">
+<div class="grp key"><h3>Retirement</h3>
 <div class="ctl"><label for="ret">Retire at age <output id="o-ret"></output></label><input type="range" id="ret" min="8120" max="8260" step="4"></div>
+<div class="ctl"><label for="sav">Savings a year before kids <output id="o-sav"></output></label><input type="range" id="sav" min="0" max="120000" step="1000"></div>
+<div class="ctl"><label for="spd">Spending a year, kids aside <output id="o-spd"></output></label><input type="range" id="spd" min="30000" max="150000" step="1000"></div>
+<div class="ctl"><label>Target withdrawal rate</label><div class="seg" id="seg-w">
+<button data-w="0.04">4%<small>25×</small></button><button data-w="0.035">3.5%<small>28.6×</small></button><button data-w="0.03">3%<small>33×</small></button></div></div>
+<div class="ctl"><label for="atage">Check your balance at age <output id="o-atage"></output></label><input type="range" id="atage" min="45" max="90" step="1"></div>
+<div class="out" aria-live="polite"><b id="out-v">–</b><span id="out-l"></span></div>
+<button class="btn" id="reset">Reset to sample numbers</button>
+</div>
+<div class="grp"><h3>Market assumptions</h3>
+<div class="ctl"><label>Market returns, per year</label><div class="seg" id="seg-r">
+<button data-r="0.05">Low<small>5%</small></button><button data-r="0.07">Base<small>7%</small></button><button data-r="0.09">High<small>9%</small></button></div></div>
+<div class="ctl"><label>Inflation</label><div class="seg" id="seg-i">
+<button data-i="0.02">2%</button><button data-i="0.025">2.5%</button><button data-i="0.035">3.5%</button></div></div>
+<div class="ctl"><label>Chart shows</label><div class="seg seg2" id="seg-v">
+<button data-v="real">Today's $</button><button data-v="nom">Nominal</button></div></div>
+</div>
+</div>
+<div class="pcol">
+<div class="grp"><h3>Kids</h3>
 <div class="ctl"><label>Kids</label><div class="seg" id="seg-k">
 <button data-k="0">None</button><button data-k="1">One</button><button data-k="2">Two<small>2 years apart</small></button></div></div>
 <div class="ctl"><label>First kid born</label><div class="seg" id="seg-y">
@@ -131,6 +157,18 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <button data-t="0">$0<small>public school</small></button><button data-t="28224">$28,224<small>San Francisco average</small></button><button data-t="50000">$50,000<small>top independent</small></button></div></div>
 <div class="ctl"><label>529 for each kid</label><div class="seg seg2" id="seg-e">
 <button data-e="1">Yes<small>$44,000 at birth</small></button><button data-e="0">No</button></div></div>
+</div>
+<div class="grp"><h3>Taxes and healthcare</h3>
+<div class="ctl"><label>Healthcare after you retire</label><div class="seg seg2" id="seg-hc">
+<button data-hc="1">Included<small>until Medicare, then Medicare</small></button><button data-hc="0">Left out</button></div></div>
+<div class="ctl"><label>Roth conversion ladder</label><div class="seg seg2" id="seg-l">
+<button data-l="1">On<small>from the year after you retire</small></button><button data-l="0">Off</button></div></div>
+<div class="ctl"><label>State tax in retirement</label><div class="seg seg2" id="seg-ca">
+<button data-ca="1">California<small>2026 brackets</small></button><button data-ca="0">None<small>moved to a no-tax state</small></button></div></div>
+</div>
+</div>
+<div class="pcol">
+<div class="grp"><h3>Home</h3>
 <div class="ctl"><label>Buy a home</label><div class="seg" id="seg-h">
 <button data-h="0">No</button><button data-h="2028">2028</button><button data-h="2030">2030</button><button data-h="2032">2032</button></div></div>
 <div class="ctl"><label for="hp">Home price, today's $ <output id="o-hp"></output></label><input type="range" id="hp" min="600000" max="3000000" step="25000"></div>
@@ -139,12 +177,8 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <div class="ctl"><label>After selling</label><div class="seg seg2" id="seg-af">
 <button data-af="1">Downsize<small>smaller home, no loan</small></button><button data-af="0">Rent<small>at today's rent</small></button></div></div>
 <div class="ctl"><label for="dp">Smaller home, today's $ <output id="o-dp"></output></label><input type="range" id="dp" min="300000" max="1500000" step="25000"></div>
-<div class="ctl"><label>Healthcare after you retire</label><div class="seg seg2" id="seg-hc">
-<button data-hc="1">Included<small>until Medicare, then Medicare</small></button><button data-hc="0">Left out</button></div></div>
-<div class="ctl"><label>Roth conversion ladder</label><div class="seg seg2" id="seg-l">
-<button data-l="1">On<small>from the year after you retire</small></button><button data-l="0">Off</button></div></div>
-<div class="ctl"><label>State tax in retirement</label><div class="seg seg2" id="seg-ca">
-<button data-ca="1">California<small>2026 brackets</small></button><button data-ca="0">None<small>moved to a no-tax state</small></button></div></div>
+</div>
+<div class="grp"><h3>Income and Social Security</h3>
 <div class="ctl"><label>Social Security starts at</label><div class="seg" id="seg-ss">
 <button data-ss="0">Off</button><button data-ss="62">62</button><button data-ss="67">67</button><button data-ss="70">70</button></div></div>
 <div class="ctl"><label>Social Security pays</label><div class="seg seg2" id="seg-sc">
@@ -153,19 +187,8 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <button data-pr="0">None</button><button data-pr="0.01">1%</button><button data-pr="0.02">2%</button></div></div>
 <div class="ctl"><label>A partner adds a year</label><div class="seg" id="seg-ps">
 <button data-ps="0">$0</button><button data-ps="20000">$20,000</button><button data-ps="40000">$40,000</button></div></div>
-<div class="ctl"><label>Market returns, per year</label><div class="seg" id="seg-r">
-<button data-r="0.05">Low<small>5%</small></button><button data-r="0.07">Base<small>7%</small></button><button data-r="0.09">High<small>9%</small></button></div></div>
-<div class="ctl"><label for="sav">Savings a year before kids <output id="o-sav"></output></label><input type="range" id="sav" min="0" max="120000" step="1000"></div>
-<div class="ctl"><label for="spd">Spending a year, kids aside <output id="o-spd"></output></label><input type="range" id="spd" min="30000" max="150000" step="1000"></div>
-<div class="ctl"><label>Target withdrawal rate</label><div class="seg" id="seg-w">
-<button data-w="0.04">4%<small>25×</small></button><button data-w="0.035">3.5%<small>28.6×</small></button><button data-w="0.03">3%<small>33×</small></button></div></div>
-<div class="ctl"><label>Inflation</label><div class="seg" id="seg-i">
-<button data-i="0.02">2%</button><button data-i="0.025">2.5%</button><button data-i="0.035">3.5%</button></div></div>
-<div class="ctl"><label>Chart shows</label><div class="seg seg2" id="seg-v">
-<button data-v="real">Today's $</button><button data-v="nom">Nominal</button></div></div>
-<button class="btn" id="reset">Reset to sample numbers</button>
-<div class="ctl"><label for="atage">Check your balance at age <output id="o-atage"></output></label><input type="range" id="atage" min="45" max="90" step="1"></div>
-<div class="out" aria-live="polite"><b id="out-v">–</b><span id="out-l"></span></div>
+</div>
+</div>
 </div>
 </div>
 </div></section>
