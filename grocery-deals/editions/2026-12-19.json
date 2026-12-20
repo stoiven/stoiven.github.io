@@ -1,0 +1,590 @@
+{
+ "date": "2026-12-19",
+ "checked": "Dec 19–20, 2026",
+ "stores": [
+  "Costco",
+  "Target",
+  "Whole Foods",
+  "Trader Joe's",
+  "Weee!",
+  "H Mart",
+  "Grocery Outlet"
+ ],
+ "items": [
+  {
+   "label": "Coke Zero",
+   "unit": "can",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 20.99,
+     "qty": 35,
+     "product": "Coca-Cola Zero 35-pack",
+     "src": "rcpt",
+     "note": "Nov 22"
+    },
+    {
+     "store": "Target",
+     "price": 9.69,
+     "qty": 12,
+     "product": "Coke Zero 12-pack",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Ground beef, organic / grass-fed",
+   "unit": "lb",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 28.4,
+     "qty": 4,
+     "product": "Organic grass-fed ground beef, 4 lb pack",
+     "src": "est",
+     "note": "Nov 22"
+    },
+    {
+     "store": "Target",
+     "price": 8.49,
+     "qty": 1,
+     "product": "Good & Gather organic grass-fed 85/15, 1 lb",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 10.49,
+     "qty": 1,
+     "product": "Organic Rancher 85% lean, 1 lb",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Trader Joe's",
+     "price": 8.99,
+     "qty": 1,
+     "product": "Organic ground beef 85/15, 1 lb",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Rotisserie chicken",
+   "unit": "bird",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 4.99,
+     "qty": 1,
+     "product": "Kirkland rotisserie chicken",
+     "src": "rcpt",
+     "note": "Jun 28"
+    },
+    {
+     "store": "Whole Foods",
+     "price": 9.59,
+     "qty": 1,
+     "product": "Rotisserie chicken, 1.75 lb",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Greek yogurt, plain",
+   "unit": "oz",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 7.49,
+     "qty": 48,
+     "product": "Kirkland Greek yogurt, 48 oz",
+     "src": "est",
+     "note": "Jul 24"
+    },
+    {
+     "store": "Target",
+     "price": 3.99,
+     "qty": 32,
+     "product": "Good & Gather plain Greek, 32 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 5.99,
+     "qty": 32,
+     "product": "365 plain nonfat Greek, 32 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Trader Joe's",
+     "price": 5.49,
+     "qty": 32,
+     "product": "Greek nonfat plain, 32 oz",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Hot pot sliced beef",
+   "unit": "lb",
+   "offers": [
+    {
+     "store": "Weee!",
+     "price": 10.99,
+     "qty": 1,
+     "product": "Beef chuck roll, thin cut for hot pot, 1 lb frozen",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Mango",
+   "unit": "each",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 10.39,
+     "qty": 6,
+     "product": "Organic mangoes (assumed 6-ct box)",
+     "src": "est",
+     "note": "Oct 3"
+    },
+    {
+     "store": "Target",
+     "price": 2.19,
+     "qty": 1,
+     "product": "Mango, each",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 2.99,
+     "qty": 1,
+     "product": "Large mango, each",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Raw shrimp, peeled",
+   "unit": "lb",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 14.59,
+     "qty": 2,
+     "product": "Kirkland raw shrimp 31/40 (assumed 2 lb bag)",
+     "src": "est",
+     "note": "Jun 28"
+    },
+    {
+     "store": "Target",
+     "price": 12.99,
+     "qty": 1,
+     "product": "Good & Gather wild 31/40, 1 lb frozen",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 12.99,
+     "qty": 1,
+     "product": "Peeled & deveined 26/30, per lb",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 5.99,
+     "qty": 0.75,
+     "product": "Pacific Surf raw peeled, 12 oz frozen",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Eggs, large",
+   "unit": "egg",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 15.99,
+     "qty": 60,
+     "product": "Kirkland 5-dozen",
+     "src": "rcpt",
+     "note": "Jul 2025 (old)"
+    },
+    {
+     "store": "Target",
+     "price": 2.19,
+     "qty": 12,
+     "product": "Good & Gather cage-free, 12 ct",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 3.99,
+     "qty": 12,
+     "product": "365 large, 12 ct",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Trader Joe's",
+     "price": 5.99,
+     "qty": 12,
+     "product": "Pasture-raised large brown, 12 ct (only one listed)",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 7.99,
+     "qty": 12,
+     "product": "Pete & Gerry's organic, 12 ct",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Grocery Outlet",
+     "price": 1.49,
+     "qty": 12,
+     "product": "Simplygo cage-free large (assumed dozen)",
+     "src": "est",
+     "note": "Nov 25"
+    }
+   ]
+  },
+  {
+   "label": "Ground turkey",
+   "unit": "lb",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 25.99,
+     "qty": 4,
+     "product": "Ground turkey (assumed 4 lb pack)",
+     "src": "est",
+     "note": "Jul 24"
+    },
+    {
+     "store": "Target",
+     "price": 5.89,
+     "qty": 1,
+     "product": "Good & Gather 93/7, 1 lb",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 7.99,
+     "qty": 1,
+     "product": "365 ground turkey, 1 lb",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Cucumber",
+   "unit": "each",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 4.99,
+     "qty": 3,
+     "product": "Organic English cucumbers (assumed 3-pack)",
+     "src": "est",
+     "note": "Jul 24"
+    },
+    {
+     "store": "Target",
+     "price": 1.29,
+     "qty": 1,
+     "product": "English cucumber, each",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 1.29,
+     "qty": 1,
+     "product": "Cucumber, each",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Trader Joe's",
+     "price": 2.49,
+     "qty": 1,
+     "product": "Organic English cucumber, each",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 1.39,
+     "qty": 1,
+     "product": "English cucumber (price when you buy 2+)",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Broccoli",
+   "unit": "lb",
+   "offers": [
+    {
+     "store": "Costco",
+     "price": 6.99,
+     "qty": 2,
+     "product": "Organic broccoli florets, 2 lb",
+     "src": "rcpt",
+     "note": "Dec 2025"
+    },
+    {
+     "store": "Target",
+     "price": 2.79,
+     "qty": 0.75,
+     "product": "Good & Gather florets, 12 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 2.99,
+     "qty": 1,
+     "product": "Broccoli crown, per lb",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 3.99,
+     "qty": 2,
+     "product": "Broccoli, about 2 lb",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Kimchi",
+   "unit": "oz",
+   "offers": [
+    {
+     "store": "Target",
+     "price": 6.49,
+     "qty": 16,
+     "product": "Cleveland Kitchen classic, 16 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 4.49,
+     "qty": 16,
+     "product": "365 raw kimchi, 16 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 15.99,
+     "qty": 64,
+     "product": "Twins Premium, 64 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "H Mart",
+     "price": 19.99,
+     "qty": 64,
+     "product": "Tobagi country-style sliced, 4 lb",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "Shirataki noodles",
+   "unit": "oz",
+   "offers": [
+    {
+     "store": "Target",
+     "price": 2.99,
+     "qty": 8,
+     "product": "Nasoya Pasta Zero shirataki, 8 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 4.79,
+     "qty": 7,
+     "product": "Miracle Noodle shirataki, 7 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Weee!",
+     "price": 1.99,
+     "qty": 14.1,
+     "product": "J-Basket shirataki, 400 g",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "H Mart",
+     "price": 1.49,
+     "qty": 5.29,
+     "product": "Shimonita komusubi, 150 g (sale)",
+     "src": "web",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "label": "UCC Blend 117 coffee",
+   "unit": "jar",
+   "offers": [
+    {
+     "store": "Weee!",
+     "price": 20.99,
+     "qty": 1,
+     "product": "UCC The Blend 117, 4.76 oz",
+     "src": "web",
+     "note": "you've paid $15.49-$19.99"
+    }
+   ]
+  },
+  {
+   "label": "Nick's ice cream",
+   "unit": "pint",
+   "offers": [
+    {
+     "store": "Grocery Outlet",
+     "price": 2.99,
+     "qty": 1,
+     "product": "Nick's Swedish-style pint",
+     "src": "rcpt",
+     "note": "Dec 19"
+    }
+   ]
+  },
+  {
+   "label": "Keto bread",
+   "unit": "loaf",
+   "offers": [
+    {
+     "store": "Target",
+     "price": 6.99,
+     "qty": 1,
+     "product": "Nature's Own Keto, 16 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Whole Foods",
+     "price": 7.49,
+     "qty": 1,
+     "product": "Sola protein white, 20 oz",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Grocery Outlet",
+     "price": 5.99,
+     "qty": 1,
+     "product": "Oroweat Keto",
+     "src": "rcpt",
+     "note": "Dec 7"
+    }
+   ]
+  },
+  {
+   "label": "Mission Carb Balance burrito tortillas",
+   "unit": "6-ct",
+   "offers": [
+    {
+     "store": "Target",
+     "price": 4.99,
+     "qty": 1,
+     "product": "Carb Balance burrito size, 6 ct",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Grocery Outlet",
+     "price": 4.49,
+     "qty": 1,
+     "product": "Carb Balance burrito, 6 ct",
+     "src": "rcpt",
+     "note": "Dec 19"
+    }
+   ]
+  },
+  {
+   "label": "A&W Zero root beer",
+   "unit": "can",
+   "offers": [
+    {
+     "store": "Target",
+     "price": 9.19,
+     "qty": 12,
+     "product": "A&W Zero 12-pack",
+     "src": "web",
+     "note": ""
+    },
+    {
+     "store": "Grocery Outlet",
+     "price": 7.99,
+     "qty": 12,
+     "product": "A&W Zero 12-pack",
+     "src": "rcpt",
+     "note": "Oct 14"
+    }
+   ]
+  }
+ ],
+ "not_deals": [
+  {
+   "item": "Vital Farms eggs",
+   "store": "Whole Foods",
+   "claim": "22% off, $6.20 a dozen",
+   "verdict": "Still 52¢ an egg. Target's store-brand cage-free eggs are 18¢."
+  },
+  {
+   "item": "Mango case",
+   "store": "Weee!",
+   "claim": "60% off, $11.99 a case",
+   "verdict": "The case says 4–12 mangoes, so you could pay $1 or $3 each. Target's single mangoes at $2.19 are the safer bet."
+  },
+  {
+   "item": "Mission Carb Balance burrito",
+   "store": "Target",
+   "claim": "New lower price, $4.99 (was $5.89)",
+   "verdict": "Grocery Outlet had the same 6-pack for $4.49."
+  },
+  {
+   "item": "Shimonita shirataki",
+   "store": "H Mart",
+   "claim": "Sale, $1.49 (reg $1.99)",
+   "verdict": "That's 28¢ an ounce. Weee!'s J-Basket bag is 14¢, half the price."
+  }
+ ],
+ "notes": "Safeway, 99 Ranch and T&T aren't in this edition: Safeway's site wouldn't return prices, and 99 Ranch and T&T don't list fresh items online for SF."
+}
