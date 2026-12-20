@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Retirement Balance Forecast</title>
+<title>Retirement Planner</title>
 <link rel="icon" href="/favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
@@ -44,8 +44,13 @@ svg text{font:13px Nunito,sans-serif;fill:var(--soft);paint-order:stroke;stroke:
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .panel{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 @media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}}
-body.simple .adv,.nokids .kidonly,.lt2 #ctl-gaps{display:none!important}body:not(.simple) .simp{display:none}body.simple .two{grid-template-columns:minmax(0,1fr)}
+body.flat0 #ctl-sr,body.simple .adv,.nokids .kidonly,.lt2 #ctl-gaps{display:none!important}body:not(.simple) .simp{display:none}body.simple .two{grid-template-columns:minmax(0,1fr)}
 .ca-note{margin:12px 0 14px;max-width:70ch;padding:10px 14px;border-left:3px solid var(--pink);background:var(--card);border-radius:0 8px 8px 0}
+.wiz{margin:14px 0 6px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.wiz h3{margin:0 0 4px}
+.wizf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.wizf label{display:flex;flex-direction:column;gap:6px;font-weight:500}
+.wizf input{font:inherit;font-size:16px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+@media(max-width:600px){.wizf{grid-template-columns:minmax(0,1fr)}}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .modes{max-width:440px;margin-top:16px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .btn{padding:0 8px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin-top:6px}.ctl .pair label{flex-direction:column;justify-content:flex-start;gap:4px;font-weight:400;font-size:13px;color:var(--soft)}
 #k-fi{transition:opacity .2s}
@@ -135,7 +140,17 @@ h1,h2,h3{color:#fff4d4}
 <section class="band"><div class="wrap">
 <h2 style="margin-top:0">Your starting point</h2>
 <p class="sub">Enter your own numbers. They stay in this browser and aren't sent anywhere. The forecast saves until you retire, then draws down to age 90, in today's dollars unless the chart is switched to nominal.</p>
-<p class="note ca-note"><b>Built for California.</b> State income tax, health insurance prices and the default home, rent and school costs use California and Bay Area figures. If you live elsewhere, set state tax to "None" in Advanced for a no-tax state; other states are planned for a later version.</p>
+<p class="note ca-note"><b>Built for California.</b> State income tax, health insurance prices and the default home, rent and school costs use California and Bay Area figures. Living elsewhere? Under Taxes in Advanced, pick "No income tax" or a flat state rate. Full brackets for other states are planned.</p>
+<div class="wiz" id="wiz" hidden><h3>A few quick questions</h3><p class="note" style="margin:0 0 12px">Answer these to swap the sample numbers for your own. You can fine-tune everything below afterwards.</p>
+<div class="wizf">
+<label>Year you were born<input type="number" inputmode="numeric" id="w-by" min="1940" max="2008" placeholder="1990"></label>
+<label>Retire at age<input type="number" inputmode="numeric" id="w-ra" min="35" max="75" placeholder="55"></label>
+<label>In 401(k)s and IRAs now<span class="money"><input type="text" inputmode="numeric" id="w-ret" placeholder="0"></span></label>
+<label>Other savings and investments<span class="money"><input type="text" inputmode="numeric" id="w-oth" placeholder="0"></span></label>
+<label>You save a year<span class="money"><input type="text" inputmode="numeric" id="w-sav" placeholder="0"></span></label>
+<label>You spend a year<span class="money"><input type="text" inputmode="numeric" id="w-spd" placeholder="0"></span></label>
+</div><div class="acts" style="margin-top:14px"><button class="btn pri" id="w-go">See my plan</button><button class="btn" id="w-skip">Keep the sample numbers</button></div></div>
+<p class="note" id="back-n" hidden>Showing the numbers you entered on your last visit. <button class="linkbtn" id="back-go">Start over</button></p>
 <div class="seg seg2 modes" id="seg-mode"><button data-mode="simple">Simple<small>a few questions</small></button><button data-mode="advanced">Advanced<small>every setting</small></button></div>
 <div class="fields">
 <label>Birth year<small>sets your age today</small><input type="number" inputmode="numeric" id="f-by" min="1940" max="2008" step="1"></label>
@@ -153,6 +168,9 @@ h1,h2,h3{color:#fff4d4}
 <label class="adv">Pay a year, before tax<small>for Social Security, raises and tax</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pay"></span></label>
 <label class="adv">Your Social Security at 67, a year<small>from ssa.gov; 0 to estimate</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-ssown"></span></label>
 <label class="adv">Partner's Social Security at 67, a year<small>from their statement; 0 if none</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pss"></span></label>
+<label class="adv">Partner's 401(k)s and IRAs<small>pre-tax, added to yours</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pdef"></span></label>
+<label class="adv">Partner's Roth IRAs<small>added to yours</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-proth"></span></label>
+<label class="adv">Partner's 401(k) contributions a year<small>on top of your savings</small><span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-pk"></span></label>
 </div>
 <p class="note" id="nw"></p>
 <h1 id="headline" style="margin-top:28px">Your balance sheet forecast</h1>
@@ -181,7 +199,7 @@ h1,h2,h3{color:#fff4d4}
 <button data-late="1">Same</button><button data-late="0.85">15% less</button><button data-late="0.7">30% less</button></div></div>
 <div class="ctl"><label for="atage">Check your balance at age <output id="o-atage"></output></label><input type="range" id="atage" min="45" max="90" step="1"></div>
 <div class="out" aria-live="polite"><b id="out-v">–</b><span id="out-l"></span></div>
-<div class="acts"><button class="btn" id="reset">Reset numbers</button><button class="btn" id="share">Copy share link</button></div>
+<div class="acts"><button class="btn" id="reset">Start over</button><button class="btn" id="share">Copy share link</button></div>
 <p class="note" id="share-n" style="margin:0;overflow-wrap:anywhere" aria-live="polite"></p>
 </div>
 <div class="grp"><h3>Family</h3>
@@ -243,8 +261,9 @@ h1,h2,h3{color:#fff4d4}
 <button data-mt="b">Bronze<small>cheaper, high deductible</small></button><button data-mt="s">Silver</button><button data-mt="g">Gold<small>pricier, low deductible</small></button></div></div>
 </div>
 <div class="grp adv"><h3>Taxes</h3>
-<div class="ctl"><label>State tax in retirement</label><div class="seg seg2" id="seg-ca">
-<button data-ca="1">California<small>2026 brackets</small></button><button data-ca="0">None<small>moved to a no-tax state</small></button></div></div>
+<div class="ctl"><label>State tax in retirement</label><div class="seg" id="seg-ca">
+<button data-ca="1">California<small>2026 brackets</small></button><button data-ca="0">No income tax<small>TX, FL, WA, NV…</small></button><button data-ca="2">Flat rate<small>other states</small></button></div></div>
+<div class="ctl" id="ctl-sr"><label for="sr">Flat state rate <output id="o-sr"></output></label><input type="range" id="sr" min="1" max="10" step="0.05"></div>
 <div class="ctl"><label>Roth conversion ladder</label><div class="seg seg2" id="seg-l">
 <button data-l="1">On<small>from the year after you retire</small></button><button data-l="0">Off</button></div></div>
 <div class="ctl"><label>Ladder size</label><div class="seg seg2" id="seg-lz">
@@ -312,7 +331,7 @@ h1,h2,h3{color:#fff4d4}
 <li><b>Returns:</b> stocks earn 7% a year base, 5% low, 9% high; cash earns inflation plus 1%. If you move into bonds, the share rises evenly over the 10 years before you retire, and bonds earn 4.5%. The chance figure at the top reruns the plan 240 times with random yearly returns: stocks swing about 16% a year and bonds about 6%, centred on the same rates.</li>
 <li><b>Spending in retirement:</b> flat in today's dollars, plus kid, home and healthcare costs if you pick them. Withdrawals come from cash, then taxable. Before 59½ they then use Roth money that's free to take out; after 59½, the 401(k)s, HSAs, then the Roth.</li>
 <li><b>Kids:</b> $18,000 a year per child to age 17 and, if you pick it, $25,850 a year for four years of public in-state college. Sources are under the kids table.</li>
-<li><b>Taxes:</b> federal income tax on money that leaves the 401(k)s, conversions included, at 2026 brackets for single filers ($16,100 standard deduction) or married couples filing jointly ($32,200) (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS</a>), rising with inflation. A 401(k) withdrawal before 59½ costs a 10% penalty. Selling taxable investments costs 15% federal on the gain, which is your taxable balance minus the cost basis you enter.</li>
+<li><b>Taxes:</b> federal income tax on money that leaves the 401(k)s, conversions included, at 2026 brackets for single filers ($16,100 standard deduction) or married couples filing jointly ($32,200) (<a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill">IRS</a>), rising with inflation. A 401(k) withdrawal before 59½ costs a 10% penalty. Gains and dividends are taxed each year at the federal 0%, 15% or 20% rate for your income (0% up to $49,450 of taxable income single or $98,900 married in 2026), plus the 3.8% net investment income tax above $200,000 or $250,000. The gain is your taxable balance minus the cost basis you enter.</li>
 <li><b>Roth conversion ladder:</b> each year from the year after you retire until 54, the model converts enough to fill the 10% and 12% brackets: $66,500 a year for a single filer or $133,000 married, in today's $, or less if you keep it under the ACA cutoff. Each conversion can be withdrawn penalty-free after five years. Today's Roth balance is treated as contributions you can take out anytime.</li>
 <li><b>529s:</b> $44,000 in today's $ per kid in the birth year, which at 7% roughly covers public in-state college. Leftovers move to a Roth IRA up to $35,000 per kid, and the rest comes back to taxable after a 15% hit.</li>
 <li><b>California tax, Social Security, pay and selling the home:</b> set in the boxes above, with the sources under the table on those four. Your pay is used for Social Security, raises and the mortgage-interest deduction.</li>
@@ -320,7 +339,10 @@ h1,h2,h3{color:#fff4d4}
 <li><b>Part-time work:</b> pay after you retire, until the age you pick, is taxed as income with 7.65% payroll tax, and counts toward ACA income.</li>
 <li><b>Share links:</b> the link carries your numbers in the address itself. Nothing is stored on a server.</li>
 <li><b>Dividends:</b> the stock part of the taxable account pays 1.5% a year, reinvested. It's taxed every year, 15% federal and, while you work, 9.3% California; in retirement it counts as income for California tax and the ACA.</li>
-<li><b>Not modelled:</b> the 0% federal rate on gains and dividends at low incomes, California tax on HSA growth, Medi-Cal, states other than California, required minimum distributions, and a partner's own 401(k) or savings beyond the yearly amount you enter.</li>
+<li><b>Required minimum distributions:</b> from 75 if you were born in 1960 or later (73 if earlier), a share of the 401(k)s set by the IRS Uniform Lifetime Table comes out each year, is taxed as income and moves to cash.</li>
+<li><b>A partner:</b> their 401(k), IRA and Roth balances and yearly 401(k) contributions are added to yours, and both of you retire at the same date.</li>
+<li><b>Up to date:</b> tax and benefit figures were last checked <span id="figs-d"></span> against the IRS, the California Franchise Tax Board, Social Security, HHS and Covered California. They're reviewed each year when new figures come out.</li>
+<li><b>Not modelled:</b> other states' brackets (only no income tax or a flat rate), California tax on HSA growth, Medi-Cal, states other than California, required minimum distributions, and different retirement dates for you and a partner.</li>
 </ol>
 <p class="disc">A planning sketch, not financial advice. Figures are estimates based on the sources cited; check your own situation with a qualified advisor.</p>
 </div></section>
@@ -330,7 +352,7 @@ let START={cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000,e529:0
 const B=[['taxable','Taxable brokerage','--c-tax'],['deferred','401(k)s','--c-def'],['roth','Roth IRA','--c-roth'],['hsa','HSAs','--c-hsa'],['e529','529s','--c-529'],['cash','Cash','--c-cash']];
 const KID=18000,COL=25850;let K401=23500,BY=1990,END=2080,NETRENT=36000;
 const KIDS=(n,y,g)=>{const a=[];let c=y;for(let i=0;i<n;i++){if(i)c+=(Array.isArray(g)?g[i-1]:g)||2;a.push(c);}return a;};
-const DEF={by:1990,b0:{cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000},k401:23500,rent:36000,rq:2040*4,r:0.07,save:40000,spend:70000,infl:0.025,wr:0.035,kids:0,col:1,ky:2030,ladder:1,hy:0,hp:1375000,hc:1,sch:0,tu:28224,e529:1,atage:90,view:'real',kgs:[2,2,2,2,2,2],mode:'simple',mt:'s',hg:0,pt:0,pu:60,fs:'single',aca:1,lz:'b12',rc:0,hsac:0,match:0,basis:120000,ssown:0,pss:0,late:1,o1a:0,o1v:0,o2a:0,o2v:0,bm:0,down:0.2,mrate:0.0721,pay:120000,sell:0,af:1,dp:800000,ca:1,ss:67,sc:0.78,pr:0,ps:0};
+const DEF={by:1990,b0:{cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000},k401:23500,rent:36000,rq:2040*4,r:0.07,save:40000,spend:70000,infl:0.025,wr:0.035,kids:0,col:1,ky:2030,ladder:1,hy:0,hp:1375000,hc:1,sch:0,tu:28224,e529:1,atage:90,view:'real',kgs:[2,2,2,2,2,2],pdef:0,proth:0,pk:0,sr:0.05,onb:0,mode:'simple',mt:'s',hg:0,pt:0,pu:60,fs:'single',aca:1,lz:'b12',rc:0,hsac:0,match:0,basis:120000,ssown:0,pss:0,late:1,o1a:0,o1v:0,o2a:0,o2v:0,bm:0,down:0.2,mrate:0.0721,pay:120000,sell:0,af:1,dp:800000,ca:1,ss:67,sc:0.78,pr:0,ps:0};
 const LTCG=0.15,C529=44000,ROLL529=35000,BOND=0.045,DIV=0.015;let GAIN0=0.40;
 function colCost(y,kids,col){let c=0;if(col)for(const b of kids){const a=y-b;if(a>=18&&a<=21)c+=COL;}return c;}
 let DP=0.20,MR=0.0721;const CC=0.02,PT=0.012,UP=0.01;let RENTPAID=36000;
@@ -341,7 +363,7 @@ let PM=1,OM=1;const hcSelf=a=>a>=65?MEDI+OOPA:BEN40*PM*fac(a)/1.278+OOPA*OM;
 function hcYear(y,kids,two){const a=y-BY;let c=hcSelf(a)*(two?2:1);for(const b of kids){const k=y-b;if(k>=0&&k<=25)c+=BEN40*PM*fac(k)/1.278+OOPK*OM;}return c;}
 function schoolYear(y,kids,sch,tu){if(!sch)return 0;let c=0;for(const b of kids){const k=y-b;if(sch==1?(k>=5&&k<=17):(k>=14&&k<=17))c+=tu;}return c;}
 const QL=rq=>'Q'+(rq%4+1)+' '+Math.floor(rq/4),AGE=rq=>Math.floor(rq/4)-BY;
-let st={...DEF};
+let st={...DEF};let firstVisit=true,loadedJSON=null;
 const OPT={view:['real','nom'],mode:['simple','advanced'],fs:['single','mfj'],lz:['b12','aca'],mt:['b','s','g']};
 function clean(x){const o={};if(!x||typeof x!=='object')return o;for(const k in DEF){if(!(k in x))continue;const d=DEF[k],v=x[k];
  if(k==='b0'){if(v&&typeof v==='object'){o.b0={};for(const j in DEF.b0){const n=+v[j];if(isFinite(n)&&n>=0)o.b0[j]=n;}}}
@@ -349,19 +371,23 @@ function clean(x){const o={};if(!x||typeof x!=='object')return o;for(const k in 
  else if(typeof d==='number'){const n=+v;if(isFinite(n))o[k]=n;}else if(OPT[k]&&OPT[k].includes(v))o[k]=v;}return o;}
 const loadS=x=>{const c=clean(x);st={...DEF,...c,b0:{...DEF.b0,...(c.b0||{})}};};
 const b64e=t=>btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),b64d=t=>decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
-try{const x=JSON.parse(localStorage.getItem('bsf-share1')||'null');if(x)loadS(x);}catch(e){}
-try{const q=new URLSearchParams(location.search).get('s');if(q){loadS(JSON.parse(b64d(q)));history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem('bsf-share1')||'null');if(x){loadS(x);firstVisit=false;st.onb=1;loadedJSON=JSON.stringify(st);}}catch(e){}
+try{const q=new URLSearchParams(location.search).get('s');if(q){loadS(JSON.parse(b64d(q)));firstVisit=false;st.onb=1;loadedJSON=null;history.replaceState(null,'',location.pathname+location.hash);}}catch(e){}
 const save=()=>{try{localStorage.setItem('bsf-share1',JSON.stringify(st));}catch(e){}};
 const NOW=new Date(),Y0=NOW.getFullYear(),Q0=Math.floor(NOW.getMonth()/3)+1;
 function grid(){const qe=new Date(Y0,Q0*3,0),p=[{y:Y0,q:Q0,f:0,label:'Today'},{y:Y0,q:Q0,f:Math.max(0,(qe-NOW)/864e5)/91.25,label:'Q'+Q0+' '+Y0}];let y=Y0,q=Q0;while(true){q++;if(q>4){q=1;y++;}if(y>END)break;p.push({y,q,f:1,label:'Q'+q+' '+y});}return p;}
 let GRID=grid();
 const N=v=>{v=+v;return isFinite(v)&&v>0?v:0;};
-function apply(){BY=Math.min(2008,Math.max(1940,Math.round(N(st.by)||1990)));END=BY+90;K401=N(st.k401);NETRENT=N(st.rent);RENTPAID=NETRENT;DP=+st.down||0.2;MR=+st.mrate||0.0721;START={cash:N(st.b0.cash),taxable:N(st.b0.taxable),deferred:N(st.b0.deferred),roth:N(st.b0.roth),hsa:N(st.b0.hsa),e529:0};GAIN0=START.taxable>0?Math.max(0,Math.min(1,1-N(st.basis)/START.taxable)):0;GRID=grid();
+function apply(){BY=Math.min(2008,Math.max(1940,Math.round(N(st.by)||1990)));END=BY+90;K401=N(st.k401);NETRENT=N(st.rent);RENTPAID=NETRENT;DP=+st.down||0.2;MR=+st.mrate||0.0721;START={cash:N(st.b0.cash),taxable:N(st.b0.taxable),deferred:N(st.b0.deferred)+N(st.pdef),roth:N(st.b0.roth)+N(st.proth),hsa:N(st.b0.hsa),e529:0};GAIN0=START.taxable>0?Math.max(0,Math.min(1,1-N(st.basis)/START.taxable)):0;GRID=grid();
  const lo=Math.max(BY+35,Y0+1)*4,hi=Math.max(BY+70,Y0+2)*4;st.kids=Math.max(0,Math.min(7,Math.round(+st.kids||0)));st.rq=Math.min(hi,Math.max(lo,st.rq-((st.rq-lo)%4+4)%4));const r=$('ret');r.min=lo;r.max=hi;const ag=$('atage');ag.min=Math.max(45,Y0+1-BY);}
 function kidCost(y,kids,col){let c=0;for(const b of kids){const a=y-b;if(a>=0&&a<=17)c+=KID;else if(col&&a>=18&&a<=21)c+=COL;}return c;}
-const RT=[.10,.12,.22,.24,.32,.35,.37],FS={single:{BR:[12400,50400,105700,201775,256225,640600],SD:16100,CABR:[11456,27157,42861,59498,75197,384109,460927,768213],CASD:5900,CAEX:158,SST:[25000,34000,4500],EXCL:250000},
- mfj:{BR:[24800,100800,211400,403550,512450,768700],SD:32200,CABR:[22912,54314,85722,118996,150394,768218,921854,1536426],CASD:11800,CAEX:316,SST:[32000,44000,6000],EXCL:500000}};
-let BR,SD,LAD,CABR,CASD,CAEX,SST,EXCL;const setFS=fs=>{({BR,SD,CABR,CASD,CAEX,SST,EXCL}=FS[fs]||FS.single);LAD=SD+BR[1];};setFS('single');
+// TAX AND BENEFIT FIGURES. Review every year (IRS in Oct, SSA in Oct, FTB in Oct/Nov, HHS poverty line in Jan, Covered California rates in Jul).
+const FIGS_CHECKED='December 19, 2026';
+const RT=[.10,.12,.22,.24,.32,.35,.37],FS={single:{BR:[12400,50400,105700,201775,256225,640600],LT:[49450,545500],NT:200000,SD:16100,CABR:[11456,27157,42861,59498,75197,384109,460927,768213],CASD:5900,CAEX:158,SST:[25000,34000,4500],EXCL:250000},
+ mfj:{BR:[24800,100800,211400,403550,512450,768700],LT:[98900,613700],NT:250000,SD:32200,CABR:[22912,54314,85722,118996,150394,768218,921854,1536426],CASD:11800,CAEX:316,SST:[32000,44000,6000],EXCL:500000}};
+let BR,LT,NT,SD,LAD,CABR,CASD,CAEX,SST,EXCL;const setFS=fs=>{({BR,LT,NT,SD,CABR,CASD,CAEX,SST,EXCL}=FS[fs]||FS.single);LAD=SD+BR[1];};
+function ltTax(ot,g,ix){if(g<=0)return 0;const z=LT[0]*ix,f=LT[1]*ix,a=ot,b=ot+g;return 0.15*Math.max(0,Math.min(b,f)-Math.max(a,z))+0.20*Math.max(0,b-Math.max(a,f));}
+const ULT={72:27.4,73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22.0,79:21.1,80:20.2,81:19.4,82:18.5,83:17.7,84:16.8,85:16.0,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2};setFS('single');
 const FPL=h=>15960+5680*(h-1);
 function acaPct(x){if(x<1.33)return .021;if(x<1.5)return .0314+(x-1.33)/.17*.0105;if(x<2)return .0419+(x-1.5)/.5*.0241;if(x<2.5)return .066+(x-2)/.5*.0184;if(x<3)return .0844+(x-2.5)/.5*.0152;if(x<=4)return .0996;return null;}
 function fedTax(inc,ix,ded){let t=0,x=Math.max(0,inc-Math.max(SD*ix,ded||0)),lo=0;for(let k=0;k<RT.length;k++){const hi=k<BR.length?BR[k]*ix:Infinity;if(x>lo){t+=(Math.min(x,hi)-lo)*RT[k];}lo=hi;}return t;}
@@ -376,7 +402,7 @@ const SALT=y=>y>=2030?10000:40000*Math.pow(1.01,Math.max(0,y-2025)),SELL=0.06;
 function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1.75:o.mt==='g'?0.6:1;const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const out=[];const kids=KIDS(o.kids,o.ky,o.kgs);let broke=null,early=null,bridgeEnd=null,pen=0,lockDraw=null;
  let basis=START.roth,rungs=[],yrInc=0,taxDue=0,conv=[],convTax=0,taxAll=0;const ry=Math.floor(o.rq/4);
  let H=null,H1=null,hcAll=0,schAll=0,houseAll=0;const hq=o.hy?o.hy*4:Infinity;
- let bought=false,rentAgain=false,sale=null,yrGain=0,yrSS=0,yrInt=0,yrPT=0,stAll=0,midAll=0,ssAll=0,lastCA=0,pmR=0,pgR=0,acaAll=0,oneAll=0,ptAll=0;const SSA=ssAnnual(o),a0=Y0-BY,sellY=o.hy&&o.sell?BY+o.sell:0,penF=o.ca?0.875:0.9;
+ let bought=false,rentAgain=false,sale=null,yrGain=0,yrSS=0,yrInt=0,yrPT=0,stAll=0,midAll=0,ssAll=0,lastCA=0,pmR=0,pgR=0,acaAll=0,oneAll=0,ptAll=0,rmdAll=0;const RMDA=BY>=1960?75:73;const SSA=ssAnnual(o),a0=Y0-BY,sellY=o.hy&&o.sell?BY+o.sell:0,isCA=o.ca==1,penF=isCA?0.875:0.9;
  let tb=START.taxable*(1-GAIN0),cgt=0,in529=0,col529=0,left529=null,rolled=false;const use529=o.e529&&o.col&&kids.length;const lastCol=kids.length?Math.max(...kids)+21:0;
  GRID.forEach((p,i)=>{const ret=p.y*4+p.q-1>o.rq;const age=p.y-BY;const af=age+(p.q*3-1)/12;
   if(i>0){const f=p.f;
@@ -387,21 +413,23 @@ function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1
    const g=Math.pow(1+r,f/4);I*=Math.pow(1+inf,f/4);
    b.cash*=Math.pow(1+inf+0.01,f/4);b.taxable*=g;b.deferred*=g;b.roth*=g;b.hsa*=g;b.e529*=g;
    if(o.crash&&i===o.crash.at)['taxable','deferred','roth','hsa','e529'].forEach(x=>b[x]*=1-o.crash.pct*w);
-   {const dq=b.taxable*DIV*w*f/4;if(dq>0){const tx=ret?dq*LTCG:dq*(LTCG+0.093);b.taxable-=tx;tb+=dq-tx;if(ret){yrGain+=dq;taxAll+=tx/I;}}}
+   {const dq=b.taxable*DIV*w*f/4;if(dq>0){if(ret){yrGain+=dq;tb+=dq;}else{const tx=dq*(LTCG+0.093);b.taxable-=tx;tb+=dq-tx;}}}
    let need=0;
    if(p.q===1&&p.f===1){
     {const ix=I/Math.pow(1+inf,0.25),py=p.y-1,wk=py<ry;taxDue=0;
      const intD=H&&H.L0?yrInt*Math.min(1,750000/H.L0):0,intC=H&&H.L0?yrInt*Math.min(1,1e6/H.L0):0;
-     if(wk){if(intD+yrPT>0){const wage=o.pay*Math.pow(1+(o.pr||0),Math.max(0,py-Y0))*ix,K=K401*ix,caW=caTax(wage-K,ix);const itF=intD+Math.min(SALT(py),yrPT+caW);
+     if(wk){if(yrGain>0){const tg=yrGain*(LTCG+0.093);taxDue+=tg;cgt+=tg/I;}if(intD+yrPT>0){const wage=o.pay*Math.pow(1+(o.pr||0),Math.max(0,py-Y0))*ix,K=K401*ix,caW=caTax(wage-K,ix);const itF=intD+Math.min(SALT(py),yrPT+caW);
        const sv=Math.max(0,itF-SD*ix)*marg((wage-K-SD*ix)/ix,BR,RT)+Math.max(0,intC+yrPT-CASD*ix)*marg((wage-K-CASD*ix)/ix,CABR,CART);if(sv>0){b.taxable+=sv;tb+=sv;midAll+=sv/I;}}}
      else if(yrInc>0||yrGain>0||yrSS>0){const ssT=ssTaxable(yrInc+yrGain,yrSS);
-      const tax=(inc,dF,dC)=>[fedTax(inc+ssT,ix,dF),o.ca?caTax(inc+yrGain,ix,dC):0];
-      const dF=intD+Math.min(SALT(py),yrPT+lastCA),dC=intC+yrPT,[f,c]=tax(yrInc,dF,dC);
+      const tax=(inc,dF,dC)=>{const d=Math.max(SD*ix,dF||0),oi=inc+ssT,ot=Math.max(0,oi-d),gt=Math.max(0,yrGain-Math.max(0,d-oi));
+       const lt=ltTax(ot,gt,ix),ni=0.038*Math.min(yrGain,Math.max(0,oi+yrGain-NT));return [fedTax(oi,ix,dF)+lt+ni,isCA?caTax(inc+yrGain,ix,dC):o.ca==2?Math.max(0,inc+yrGain)*(o.sr||0):0,lt+ni];};
+      const dF=intD+Math.min(SALT(py),yrPT+lastCA),dC=intC+yrPT,[f,c,gx]=tax(yrInc,dF,dC);cgt+=gx/I;
       taxDue=f+c;lastCA=c;taxAll+=f/I;stAll+=c/I;
       if(intD+yrPT>0){const [f1,c1]=tax(yrInc,0,0);midAll+=Math.max(0,f1+c1-f-c)/I;}
       const lc=conv.length&&conv[conv.length-1].y===py?conv[conv.length-1].nom:0;if(lc){const [f2,c2]=tax(yrInc-lc,dF,dC);convTax+=(f+c-f2-c2)/I;}}
      pmR=wk?o.pay*0.25:(yrInc+yrGain+yrSS)/I;pgR=yrGain/I;
      yrInc=0;yrGain=0;yrSS=0;yrInt=0;yrPT=0;need+=taxDue;}
+    if(age>=RMDA&&b.deferred>0&&ULT[Math.min(age,90)]){const rd=b.deferred/ULT[Math.min(age,90)];b.deferred-=rd;b.cash+=rd;yrInc+=rd;rmdAll+=rd/I;}
     for(const [oa,ov] of [[o.o1a,o.o1v],[o.o2a,o.o2v]])if(ov>0&&p.y===BY+(+oa)){need+=ov*I;oneAll+=ov;}
     rungs=rungs.filter(x=>{if(p.y>=x.y){basis+=x.amt;return false;}return true;});
     if(o.ladder&&p.y>ry&&p.y-BY<=54){const amt=o.lz==='aca'?Math.min(LAD,Math.max(0,0.97*4*FPL((o.fs==='mfj'?2:1)+kids.filter(k=>p.y-k>=0&&p.y-k<=18).length)-pgR)):LAD;const c=Math.min(b.deferred,amt*I);if(c>0){b.deferred-=c;b.roth+=c;rungs.push({amt:c,y:p.y+5});yrInc+=c;conv.push({y:p.y,real:c/I,nom:c});}}}
@@ -413,7 +441,7 @@ function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1
    let hcost=0;const qi=p.y*4+p.q-1;
    if(qi>=hq&&!bought){bought=true;const Pn=o.hp*I,L=Pn*(1-DP),mr=MR/12;H={Pn,v:Pn,L,L0:L,pmt:L*mr/(1-Math.pow(1+mr,-360)),m:0,y0:p.y,basis:Pn*(1+CC)};H1=H;need+=Pn*(DP+CC);houseAll+=Pn*(DP+CC)/I;}
    else if(H)H.v*=Math.pow((1+inf)*(1+(o.hg||0)),f/4);
-   if(H&&sellY&&p.y===sellY&&p.q===1&&!sale){const gross=H.v*(1-SELL),gain=Math.max(0,gross-H.basis-EXCL),fedG=gain*LTCG;yrGain+=gain;const net=gross-H.L-fedG;let rest=net;
+   if(H&&sellY&&p.y===sellY&&p.q===1&&!sale){const gross=H.v*(1-SELL),gain=Math.max(0,gross-H.basis-EXCL);yrGain+=gain;const net=gross-H.L;let rest=net;
     if(o.af){const Pn=o.dp*I,cost=Pn*(1+CC);rest=net-cost;H={Pn,v:Pn,L:0,L0:0,pmt:0,m:360,y0:p.y,basis:cost};houseAll+=cost/I;}else{H=null;rentAgain=true;}
     if(rest>=0){b.taxable+=rest;tb+=rest;}else need+=-rest;houseAll-=net/I;sale={age,label:p.label,net:net/I,gain:gain/I,down:o.af?o.dp:0};}
    if(H){const mr=MR/12;let pay=0;for(let m=0;m<3*f&&H.m<360;m++,H.m++){const int=H.L*mr;yrInt+=int;H.L=Math.max(0,H.L-(H.pmt-int));pay+=H.pmt;}
@@ -425,14 +453,14 @@ function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1
    hcAll+=hc/I;
    if(!ret){const gap=o.gap&&i>=o.gap.from&&i<=o.gap.to;
     if(gap)need+=(o.spend*I*f/4)+kc;
-    else{const dc=Math.min(o.save,K401)*I*f/4;b.deferred+=dc;const mt=(o.match||0)*I*f/4,rc=(o.rc||0)*I*f/4,hs=(o.hsac||0)*I*f/4;b.deferred+=mt;b.roth+=rc;basis+=rc;b.hsa+=hs;const up=(o.pay*(Math.pow(1+(o.pr||0),Math.max(0,af-a0))-1)*0.6+(o.ps||0))*I*f/4;const rest=o.save*I*f/4+up-dc-rc-hs-kc-hcost;if(rest>=0){b.taxable+=rest;tb+=rest;}else need+=-rest;}}
+    else{const dc=Math.min(o.save,K401)*I*f/4;b.deferred+=dc;const mt=(o.match||0)*I*f/4,rc=(o.rc||0)*I*f/4,hs=(o.hsac||0)*I*f/4;b.deferred+=mt+(o.pk||0)*I*f/4;b.roth+=rc;basis+=rc;b.hsa+=hs;const up=(o.pay*(Math.pow(1+(o.pr||0),Math.max(0,af-a0))-1)*0.6+(o.ps||0))*I*f/4;const rest=o.save*I*f/4+up-dc-rc-hs-kc-hcost;if(rest>=0){b.taxable+=rest;tb+=rest;}else need+=-rest;}}
    else need+=o.spend*(af>=75?(o.late||1):1)*I*f/4+kc+hcost;
    if(ret&&o.pt>0&&af<o.pu){const wq=o.pt*I*f/4;yrInc+=wq;need-=wq*(1-0.0765);ptAll+=wq/I;}
    if(SSA&&af>=o.ss){const sq=SSA*I*f/4;yrSS+=sq;ssAll+=sq/I;need-=sq;}
    if(hc>0){const t=Math.min(b.hsa,hc);b.hsa-=t;need+=hc-t;}
    if(need<0){b.cash-=need;need=0;}
    if(need>0){const post=af>=59.5;
-    const draw=(k,cap,penal)=>{if(need<=0)return;const avail=Math.min(b[k],cap);if(avail<=0)return;const fac=penal?penF:k==='taxable'?1-LTCG*Math.max(0,1-tb/b.taxable):1;const net=avail*fac;const take=Math.min(net,need);const gross=take/fac;if(k==='taxable'){yrGain+=gross*Math.max(0,1-tb/b.taxable);tb=Math.max(0,tb*(1-gross/b.taxable));cgt+=(gross-take)/I;}b[k]-=gross;need-=take;
+    const draw=(k,cap,penal)=>{if(need<=0)return;const avail=Math.min(b[k],cap);if(avail<=0)return;const fac=penal?penF:1;const net=avail*fac;const take=Math.min(net,need);const gross=take/fac;if(k==='taxable'){yrGain+=gross*Math.max(0,1-tb/b.taxable);tb=Math.max(0,tb*(1-gross/b.taxable));}b[k]-=gross;need-=take;
      if(k==='deferred')yrInc+=gross;if(penal){pen+=(gross-take)/I;if(k==='deferred'&&ret&&!early)early={label:p.label,age};if(k==='roth'&&ret&&!lockDraw)lockDraw={label:p.label,age};}
      if(k==='roth'&&!post)basis=Math.max(0,basis-gross);};
     if(post){draw('cash',Infinity);draw('taxable',Infinity);draw('deferred',Infinity);draw('hsa',Infinity);draw('roth',Infinity);}
@@ -442,26 +470,28 @@ function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1
   const tot=b.cash+b.taxable+b.deferred+b.roth+b.hsa+b.e529;out.push({...p,...b,tot,I,real:tot/I,ret,age,eq:H?H.v-H.L:0,loan:H?H.L:0});});
  const yr=Math.floor(o.rq/4)+1,hcR=o.hc?hcSelf(yr-BY)*(o.fs==='mfj'?2:1):0,hb=o.hy&&o.hy<=yr;
  const target=(o.spend+(hb?(PT+UP)*o.hp-NETRENT:0)+hcR)/o.wr;const pre=out.filter(p=>!p.ret);const fi=pre.find(p=>p.real>=target);const atRet=pre[pre.length-1];
- return {pts:out,fi:fi?fi.label:'Not by '+QL(o.rq),fiHit:!!fi,atRet,end:out[out.length-1],target,broke,early,bridgeEnd,pen,lockDraw,conv,convTax,taxAll,hcAll,schAll,houseAll,hcR,H:H1,cgt,sale,ssA:SSA,stAll,midAll,ssAll,acaAll,oneAll,ptAll,in529,col529,left529};}
+ return {pts:out,fi:fi?fi.label:'Not by '+QL(o.rq),fiHit:!!fi,atRet,end:out[out.length-1],target,broke,early,bridgeEnd,pen,lockDraw,conv,convTax,taxAll,hcAll,schAll,houseAll,hcR,H:H1,cgt,sale,ssA:SSA,stAll,midAll,ssAll,acaAll,oneAll,ptAll,rmdAll,in529,col529,left529};}
 const M=v=>{const a=Math.abs(v);if(a<500)return '$0';return (v<0?'-':'')+(a>=999500?'$'+(a/1e6).toFixed(2)+'M':'$'+Math.round(a/1e3)+'k');};
 const D=v=>'$'+Math.round(v).toLocaleString('en-US');
 const LAST=r=>r.broke?`Runs out at ${r.broke.age}`:`${M(r.end.real)} left at 90`;
 const $=id=>document.getElementById(id);
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-$('legend').innerHTML=B.map(b=>`<span><i style="background:var(${b[2]})"></i>${b[1]}</span>`).join('')+'<span><i style="background:var(--pink);height:3px;vertical-align:3px"></i>Target</span><span><i style="border-top:2px dashed var(--soft);height:0;vertical-align:3px"></i>Low and high returns</span>';
+$('legend').innerHTML=B.map(b=>`<span><i style="background:var(${b[2]})"></i>${b[1]}</span>`).join('')+'<span><i style="background:var(--pink);height:3px;vertical-align:3px"></i>Target</span><span><i style="background:var(--ink);opacity:.25"></i>Likely range, 8 in 10 random markets</span>';
 const s=$('chart'),fig=$('fig'),tip=$('tip');let cur=null;
 function niceStep(v){const r=v/5,p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return (n<1.5?1:n<3?2:n<7?5:10)*p;}
 function draw(){if(!cur)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
  const nom=st.view==='nom',pts=cur.base.pts,val=(p,x)=>nom?p[x]:p[x]/p.I,tv=p=>nom?p.tot:p.real;
  const tgt=p=>nom?cur.base.target*p.I:cur.base.target;
- const top=Math.max(...pts.map(tv),cur.base.target*(nom?cur.base.atRet.I:1));const hiMax=Math.max(...cur.hi.pts.map(tv));const ymax=Math.max(top,Math.min(hiMax,top*1.4))*1.05;
+ const top=Math.max(...pts.map(tv),cur.base.target*(nom?cur.base.atRet.I:1));const hiMax=cur.band?Math.max(...cur.band.map((b,j)=>b[1]*(nom&&pts[j]?pts[j].I:1))):Math.max(...cur.hi.pts.map(tv));const ymax=Math.max(top,Math.min(hiMax,top*1.4))*1.05;
  const m={l:W<520?44:58,r:16,t:16,b:30},iw=W-m.l-m.r,ih=H-m.t-m.b,n=pts.length-1;
  const tx=i=>m.l+iw*i/n,ty=v=>m.t+ih*(1-Math.max(0,Math.min(v,ymax))/ymax);
- let h='';const step=niceStep(ymax);for(let v=0;v<=ymax;v+=step){h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ty(v)}" y2="${ty(v)}" stroke="${css('--line')}"/><text x="${m.l-6}" y="${ty(v)+4}" text-anchor="end">${M(v).replace('.00M','M')}</text>`;}
+ let h='';const step=niceStep(ymax);for(let v=0;v<=ymax;v+=step){h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${ty(v)}" y2="${ty(v)}" stroke="${css('--line')}"/><text x="${m.l-6}" y="${ty(v)+4}" text-anchor="end">${M(v).replace(/\.00M|\.0+M/,'M').replace(/(\.\d)0M/,'$1M')}</text>`;}
+ if(cur.band&&cur.band.length===pts.length){const bv=(j,k)=>nom?cur.band[j][k]*pts[j].I:cur.band[j][k];
+  h+=`<path d="M${pts.map((p,j)=>tx(j)+','+ty(bv(j,1))).join('L')}L${pts.map((p,j)=>tx(j)+','+ty(bv(j,0))).reverse().join('L')}Z" fill="${css('--ink')}" fill-opacity="0.07"/>`;}
  let lower=pts.map(()=>0);
  [...B].reverse().forEach(([k,,c])=>{const up=pts.map((p,i)=>lower[i]+Math.max(0,val(p,k)));
   h+=`<path d="M${pts.map((p,i)=>tx(i)+','+ty(up[i])).join('L')}L${pts.map((p,i)=>tx(i)+','+ty(lower[i])).reverse().join('L')}Z" fill="${css(c)}"/>`;lower=up;});
- [cur.lo,cur.hi].forEach(a=>{h+=`<path d="M${a.pts.map((p,i)=>tx(i)+','+ty(tv(p))).join('L')}" fill="none" stroke="${css('--soft')}" stroke-width="1.5" stroke-dasharray="5 4"/>`;});
+ if(cur.band&&cur.band.length===pts.length){const bv=(j,k)=>nom?cur.band[j][k]*pts[j].I:cur.band[j][k];[1,0].forEach(k=>{h+=`<path d="M${pts.map((p,j)=>tx(j)+','+ty(bv(j,k))).join('L')}" fill="none" stroke="${css('--ink')}" stroke-opacity=".55" stroke-width="1.25" stroke-dasharray="4 4"/>`;});}
  const ri=pts.findIndex(p=>p.ret);const pre=pts.slice(0,ri);
  h+=`<path d="M${pre.map((p,i)=>tx(i)+','+ty(tgt(p))).join('L')}" fill="none" stroke="#f2c25b" stroke-width="2.5"/>`;
  if(ri>0){const x=tx(ri-1);h+=`<line x1="${x}" x2="${x}" y1="${m.t}" y2="${H-m.b}" stroke="${css('--ink')}" stroke-dasharray="2 3"/><text x="${x+6}" y="${m.t+14}" text-anchor="start" style="fill:var(--ink)">Retire at ${AGE(st.rq)}</text>`;}
@@ -488,18 +518,19 @@ function mcPaths(r,n){const R=rng(20261219),ny=END-Y0+2,z=()=>Math.sqrt(-2*Math.
  for(let k=0;k<n;k++){const a=[];for(let y=0;y<ny;y++){const z1=z(),z2=z();a.push([Math.exp(Math.log(1+r)+0.16*z1)-1,Math.exp(Math.log(1+BOND)+0.06*(0.2*z1+0.98*z2))-1]);}out.push(a);}return out;}
 let PATHS=null,PK='',mcT=null;const NMC=240;
 function runMC(o){const key=o.r+'|'+END+'|'+Y0;if(PK!==key){PATHS=mcPaths(o.r,NMC);PK=key;}let ok=0;const ends=[];
- for(const pa of PATHS){const x=sim({...o,rseq:pa});if(!x.broke)ok++;ends.push(x.broke?0:x.end.real);}ends.sort((a,b)=>a-b);
+ const cols=[];for(const pa of PATHS){const x=sim({...o,rseq:pa});if(!x.broke)ok++;ends.push(x.broke?0:x.end.real);x.pts.forEach((q,j)=>{(cols[j]=cols[j]||[]).push(q.real);});}
+ const band=cols.map(c=>{c.sort((a,b)=>a-b);return [c[Math.floor(c.length*0.1)],c[Math.floor(c.length*0.9)]];});if(cur){cur.band=band;draw();}ends.sort((a,b)=>a-b);
  const pc=Math.round(ok/NMC*100),mid=ends[Math.floor(NMC/2)],lo=ends[Math.floor(NMC*0.1)];
  $('k-fi').textContent=pc+'%';$('k-fi').style.opacity=1;$('k-fi-l').textContent=`Chance the money lasts to 90 across ${NMC} random markets. Middle case: ${mid>0?M(mid)+' left':'runs out'}; bad 1-in-10: ${lo>0?M(lo)+' left':'runs out'}`;}
 const pressed=(id,attr,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr])===String(v)));
 function render(){
- apply();document.body.classList.toggle('simple',st.mode==='simple');document.body.classList.toggle('nokids',st.kids==0);document.body.classList.toggle('lt2',st.kids<2);
+ $('figs-d').textContent=FIGS_CHECKED;apply();document.body.classList.toggle('simple',st.mode==='simple');$('wiz').hidden=!!st.onb;$('back-n').hidden=!(loadedJSON&&loadedJSON===JSON.stringify(st));document.body.classList.toggle('nokids',st.kids==0);document.body.classList.toggle('lt2',st.kids<2);document.body.classList.toggle('flat0',st.ca!=2);$('o-sr').textContent=parseFloat((st.sr*100).toFixed(2))+'%';$('sr').value=(st.sr*100).toFixed(2);
  $('kidhint').textContent=st.kids==0?'No kids in this plan. Each kid adds about $18,000 a year to age 17, plus college if you pick it.':'';
  for(const k of ['cash','taxable','deferred','roth','hsa']){const el=$('f-'+k);if(document.activeElement!==el)el.value=fmtN(st.b0[k]);}
- if(document.activeElement!==$('f-by'))$('f-by').value=st.by;for(const k of ['k401','rent','pay','basis','match','rc','hsac','ssown','pss','o1v','o2v']){const el=$('f-'+k);if(document.activeElement!==el)el.value=fmtN(st[k]);}for(const k of ['o1a','o2a']){const el=$('f-'+k);if(document.activeElement!==el)el.value=st[k]||'';}
+ if(document.activeElement!==$('f-by'))$('f-by').value=st.by;for(const k of ['k401','rent','pay','basis','match','rc','hsac','ssown','pss','o1v','o2v','pdef','proth','pk']){const el=$('f-'+k);if(document.activeElement!==el)el.value=fmtN(st[k]);}for(const k of ['o1a','o2a']){const el=$('f-'+k);if(document.activeElement!==el)el.value=st[k]||'';}
  $('nw').textContent=`Net worth today: ${D(START.cash+START.taxable+START.deferred+START.roth+START.hsa)}, age ${Y0-BY}.`;
  const o={...st};const RL=QL(st.rq)+', age '+AGE(st.rq);
- cur={base:sim(o),lo:sim({...o,r:0.05}),hi:sim({...o,r:0.09})};const bs=cur.base,ar=bs.atRet;
+ {const pb=cur&&cur.band;cur={base:sim(o),lo:sim({...o,r:0.05}),hi:sim({...o,r:0.09})};cur.band=pb;}const bs=cur.base,ar=bs.atRet;
  $('o-ret').textContent=AGE(st.rq)+', end of '+QL(st.rq);$('ret').value=st.rq;$('l-sav').textContent=st.kids||st.hy?`Savings a year, before ${st.kids&&st.hy?'kid and home':st.kids?'kid':'home'} costs`:'Savings a year';$('l-spd').textContent=st.kids?'Spending a year, kids aside':'Spending a year';$('o-sav').textContent=D(st.save);$('sav').value=st.save;$('o-spd').textContent=D(st.spend);$('spd').value=st.spend;
  pressed('seg-r','r',st.r);pressed('seg-w','w',st.wr);pressed('seg-i','i',st.infl);pressed('seg-v','v',st.view);$('kidn').value=st.kids;{const gs=st.kgs.slice(0,Math.max(0,st.kids-1)),same=gs.every(g=>g===gs[0]);$('o-kidn').textContent=st.kids==0?'None':st.kids+(st.kids>1?(same?`, ${gs[0]} year${gs[0]>1?'s':''} apart`:', spacing varies'):'');const gp=$('gaps');if(gp.dataset.n!==String(st.kids)){gp.dataset.n=st.kids;gp.innerHTML=st.kids<2?'':Array.from({length:st.kids-1},(_,i)=>`<label>Kid ${i+2}<select aria-label="Kid ${i+2}, years after kid ${i+1}" data-i="${i}">${[1,2,3,4,5,6].map(v=>`<option value="${v}">${v}</option>`).join('')}</select></label>`).join('');}gp.querySelectorAll('select').forEach(x=>{x.value=st.kgs[+x.dataset.i];});}{const kl=KIDS(st.kids,st.ky,st.kgs);$('kby').textContent=st.kids==0?'':(st.kids==1?'Born ':'Born in ')+(kl.length>2?kl.slice(0,-1).join(', ')+' and '+kl[kl.length-1]:kl.join(' and '))+(st.kids<2?'. Add a second kid to set the spacing.':'.');}$('quip').textContent=QUIP[st.kids]||'';pressed('seg-c','c',st.col);pressed('seg-y','y',st.ky);pressed('seg-l','l',st.ladder);pressed('seg-s','s',st.sch);pressed('seg-t','t',st.sch?st.tu:0);pressed('seg-h','h',st.hy);pressed('seg-hc','hc',st.hc);pressed('seg-e','e',st.e529);pressed('seg-sl','sl',st.sell);pressed('seg-mode','mode',st.mode);pressed('seg-mt','mt',st.mt);pressed('seg-hg','hg',st.hg);$('o-rentr').textContent=D(st.rent);$('rentr').value=st.rent;pressed('seg-pt','pt',st.pt);pressed('seg-pu','pu',st.pu);pressed('seg-fs','fs',st.fs);pressed('seg-aca','aca',st.aca);pressed('seg-lz','lz',st.lz);pressed('seg-late','late',st.late);pressed('seg-bm','bm',st.bm);pressed('seg-down','down',st.down);$('o-mr').textContent=(st.mrate*100).toFixed(2)+'%';$('mr').value=(st.mrate*100).toFixed(2);$('ss-src').textContent=st.ssown>0?`Uses the ${D(st.ssown)} from your ssa.gov statement${st.pss>0?' plus your partner\'s':''}.`:`Estimated from your pay: about ${D(cur.base.ssA)} a year in today's $. Enter your ssa.gov figure above to replace it.`;pressed('seg-af','af',st.af);pressed('seg-ca','ca',st.ca);pressed('seg-ss','ss',st.ss);pressed('seg-sc','sc',st.sc);pressed('seg-pr','pr',st.pr);pressed('seg-ps','ps',st.ps);$('o-dp').textContent=D(st.dp);$('dp').value=st.dp;if($('pay')){$('o-pay').textContent=D(st.pay);$('pay').value=st.pay;}$('o-hp').textContent=D(st.hp);$('hp').value=st.hp;
  const pct=Math.round(ar.real/bs.target*100),wr=(st.wr*100).toFixed(1).replace('.0','');
@@ -547,8 +578,9 @@ const fmtN=v=>Math.round(+v||0).toLocaleString('en-US');
 function money(el,set){el.oninput=()=>{const pos=el.selectionStart??el.value.length,before=el.value.slice(0,pos).replace(/\D/g,'').length,raw=el.value.replace(/\D/g,'');set(N(raw));const f=raw?fmtN(+raw):'';el.value=f;let i=0,d=0;while(i<f.length&&d<before){if(/\d/.test(f[i]))d++;i++;}try{el.setSelectionRange(i,i);}catch(e){}render();};el.onblur=()=>{el.value=fmtN(N(el.value.replace(/\D/g,'')));};}
 for(const k of ['cash','taxable','deferred','roth','hsa'])money($('f-'+k),v=>{st.b0={...st.b0,[k]:v};});
 $('f-by').onchange=e=>{const old=BY;st.by=N(e.target.value)||1990;st.rq+= (Math.min(2008,Math.max(1940,Math.round(st.by)))-old)*4;render();};
-for(const k of ['k401','rent','pay','basis','match','rc','hsac','ssown','pss','o1v','o2v'])money($('f-'+k),v=>{st[k]=v;});
+for(const k of ['k401','rent','pay','basis','match','rc','hsac','ssown','pss','o1v','o2v','pdef','proth','pk'])money($('f-'+k),v=>{st[k]=v;});
 for(const k of ['o1a','o2a'])$('f-'+k).oninput=e=>{st[k]=Math.min(90,N(e.target.value));render();};
+$('sr').oninput=e=>{st.sr=+e.target.value/100;render();};
 $('mr').oninput=e=>{st.mrate=+e.target.value/100;render();};
 $('share').onclick=async()=>{const d={};for(const k in st)if(JSON.stringify(st[k])!==JSON.stringify(DEF[k]))d[k]=st[k];const u=location.href.split(/[?#]/)[0]+'?s='+b64e(JSON.stringify(d));let ok=false;try{await navigator.clipboard.writeText(u);ok=true;}catch(e){}$('share-n').textContent=ok?'Link copied. It carries the numbers you entered, so share it with care.':'Copy this link. It carries the numbers you entered: '+u;};
 $('sav').oninput=e=>{st.save=+e.target.value;render();};
@@ -557,7 +589,14 @@ $('hp').oninput=e=>{st.hp=+e.target.value;render();};
 $('atage').oninput=e=>{st.atage=+e.target.value;render();};
 const seg=(id,key,num)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b){const v=Object.values(b.dataset)[0];st[key]=num?+v:v;render();}};};
 seg('seg-r','r',1);seg('seg-w','wr',1);seg('seg-i','infl',1);seg('seg-v','view',0);$('kidn').oninput=e=>{st.kids=+e.target.value;render();};seg('seg-c','col',1);seg('seg-mode','mode',0);seg('seg-mt','mt',0);seg('seg-hg','hg',1);$('rentr').oninput=e=>{st.rent=+e.target.value;render();};seg('seg-pt','pt',1);seg('seg-pu','pu',1);seg('seg-fs','fs',0);seg('seg-aca','aca',1);seg('seg-lz','lz',0);seg('seg-late','late',1);seg('seg-bm','bm',1);seg('seg-down','down',1);$('gaps').onchange=e=>{const x=e.target.closest('select');if(!x)return;const g=[...st.kgs];g[+x.dataset.i]=+x.value;st.kgs=g;render();};seg('seg-y','ky',1);seg('seg-l','ladder',1);seg('seg-s','sch',1);$('seg-t').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.t;if(!v)st.sch=0;else{st.tu=v;if(!st.sch)st.sch=1;}render();};seg('seg-h','hy',1);seg('seg-hc','hc',1);seg('seg-e','e529',1);seg('seg-sl','sell',1);seg('seg-af','af',1);seg('seg-ca','ca',1);seg('seg-ss','ss',1);seg('seg-sc','sc',1);seg('seg-pr','pr',1);seg('seg-ps','ps',1);$('dp').oninput=e=>{st.dp=+e.target.value;render();};if($('pay'))$('pay').oninput=e=>{st.pay=+e.target.value;render();};
-$('reset').onclick=()=>{st={...DEF,b0:{...DEF.b0},mode:st.mode};$('share-n').textContent='';render();};
+const startOver=()=>{st={...DEF,b0:{...DEF.b0},kgs:[...DEF.kgs],mode:st.mode,onb:0};loadedJSON=null;$('share-n').textContent='';['w-by','w-ra','w-ret','w-oth','w-sav','w-spd'].forEach(k=>$(k).value='');render();$('wiz').scrollIntoView({behavior:'smooth',block:'center'});};
+$('reset').onclick=startOver;$('back-go').onclick=startOver;
+for(const k of ['w-ret','w-oth','w-sav','w-spd']){const el=$(k);el.oninput=()=>{const r=el.value.replace(/\D/g,'');el.value=r?fmtN(+r):'';};}
+$('w-skip').onclick=()=>{st.onb=1;render();};
+$('w-go').onclick=()=>{const n=k=>N($(k).value.replace(/[^0-9]/g,''));const by=n('w-by')||1990,ra=Math.min(75,Math.max(35,n('w-ra')||55)),ret=n('w-ret'),oth=n('w-oth'),sv=n('w-sav'),sp=n('w-spd');
+ const cash=Math.min(oth,Math.round((sp||st.spend)/2)),tx=oth-cash;
+ st={...st,by:Math.min(2008,Math.max(1940,by)),b0:{cash,taxable:tx,deferred:ret,roth:0,hsa:0},basis:Math.round(tx*0.6),save:Math.min(120000,sv),spend:Math.min(150000,Math.max(30000,sp||st.spend)),rq:Math.max(by+ra,Y0+1)*4,kids:0,hy:0,onb:1};
+ loadedJSON=null;render();window.scrollTo({top:$('headline').getBoundingClientRect().top+scrollY-20,behavior:'smooth'});};
 render();
 }
 </script>
