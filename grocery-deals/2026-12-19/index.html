@@ -22,10 +22,10 @@ h2{font:600 26px "Fraunces",Georgia,serif;color:var(--title);margin:48px 0 14px}
 .deal h3{margin:0;font:600 18px "Fraunces",Georgia,serif;color:var(--title)}.deal p{margin:4px 0 0;font-size:14px;color:var(--soft)}.deal .big{font-size:17px;font-weight:700;color:var(--accent)}.deal small{color:var(--soft);font-weight:400}
 .ph{width:96px;height:96px;object-fit:cover;border-radius:14px;background:#fff;display:block}.none{background:var(--chip)}
 .th{width:44px;height:44px;object-fit:cover;border-radius:10px;background:#fff;flex:none}.mini{width:34px;height:34px;object-fit:cover;border-radius:8px;background:#fff;flex:none}
-.wrap{overflow-x:auto;border-radius:20px;border:1px solid var(--edge);box-shadow:0 12px 34px var(--shadow);background:var(--card)}
+.wrap{overflow:auto;max-height:82vh;overscroll-behavior:contain;border-radius:20px;border:1px solid var(--edge);box-shadow:0 12px 34px var(--shadow);background:var(--card)}
 table{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}
-thead th{background:#1b3029;color:var(--accent2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-tbody th{color:var(--title);font-weight:700;min-width:200px;position:sticky;left:0;background:#1d332b;z-index:1}.it{display:flex;gap:10px;align-items:center}tbody th small{display:block;color:var(--soft);font-weight:400;font-size:12px}
+thead th{position:sticky;top:0;z-index:2;background:#1b3029;box-shadow:0 1px 0 var(--edge);color:var(--accent2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+thead th:first-child{left:0;z-index:3}tbody th{color:var(--title);font-weight:700;min-width:200px;position:sticky;left:0;background:#1d332b;z-index:1}.it{display:flex;gap:10px;align-items:center}tbody th small{display:block;color:var(--soft);font-weight:400;font-size:12px}
 td b{font-size:15px}td span{display:block;color:var(--soft);font-size:11.5px;line-height:1.35;margin-top:2px}td sup{color:var(--accent);font-weight:700;margin-left:2px}td.na{color:rgba(207,216,196,.35)}
 td.best{background:rgba(242,194,91,.16);box-shadow:inset 3px 0 0 var(--accent)}td.best b{color:var(--accent)}
 .legend{font-size:13px;color:var(--soft);margin:10px 4px 0}.legend sup{color:var(--accent);font-weight:700}
