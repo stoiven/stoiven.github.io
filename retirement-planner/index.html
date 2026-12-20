@@ -40,6 +40,7 @@ svg text{font:13px Nunito,sans-serif;fill:var(--soft);paint-order:stroke;stroke:
 .panel{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 @media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}}
 body.simple .adv,.nokids .kidonly,.lt2 #ctl-gaps{display:none!important}body:not(.simple) .simp{display:none}body.simple .two{grid-template-columns:minmax(0,1fr)}
+.ca-note{margin:12px 0 14px;max-width:70ch;padding:10px 14px;border-left:3px solid var(--pink);background:var(--card);border-radius:0 8px 8px 0}
 .modes{max-width:440px;margin-top:16px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .btn{padding:0 8px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin-top:6px}.ctl .pair label{flex-direction:column;justify-content:flex-start;gap:4px;font-weight:400;font-size:13px;color:var(--soft)}
 #k-fi{transition:opacity .2s}
@@ -128,6 +129,7 @@ h1,h2,h3{color:#fff4d4}
 <section class="band"><div class="wrap">
 <h2 style="margin-top:0">Your starting point</h2>
 <p class="sub">Enter your own numbers. They stay in this browser and aren't sent anywhere. The forecast saves until you retire, then draws down to age 90, in today's dollars unless the chart is switched to nominal.</p>
+<p class="note ca-note"><b>Built for California.</b> State income tax, health insurance prices and the default home, rent and school costs use California and Bay Area figures. If you live elsewhere, set state tax to "None" in Advanced for a no-tax state; other states are planned for a later version.</p>
 <div class="seg seg2 modes" id="seg-mode"><button data-mode="simple">Simple<small>a few questions</small></button><button data-mode="advanced">Advanced<small>every setting</small></button></div>
 <div class="fields">
 <label>Birth year<input type="number" inputmode="numeric" id="f-by" min="1940" max="2008" step="1"></label>
