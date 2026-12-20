@@ -103,7 +103,7 @@ def render(ed, editions, is_landing):
     url = "https://stoiven.com/grocery-deals/" + ("" if is_landing else ed["date"] + "/")
     title = f"SF Grocery Price Check · {nice_date(ed['date'])}"
     return f'''<!DOCTYPE html><html lang="en" style="color-scheme:dark;background:#20392f"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)}</title>
-<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=3"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <link rel="canonical" href="https://stoiven.com/grocery-deals/{ed['date']}/">
 <meta name="description" content="My San Francisco grocery staples priced across {len(stores)} stores by unit price: which store is cheapest this week, and which sales aren't really deals.">
 <meta property="og:title" content="{e(title)}"><meta property="og:url" content="{url}"><meta name="theme-color" content="#20392f">
