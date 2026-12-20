@@ -39,7 +39,7 @@ svg text{font:13px Inter,sans-serif;fill:var(--soft);paint-order:stroke;stroke:v
 .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .panel{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 @media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}}
-body.simple .adv{display:none!important}body:not(.simple) .simp{display:none}body.simple .two{grid-template-columns:minmax(0,1fr)}
+body.simple .adv,.nokids .kidonly,.lt2 #ctl-gaps{display:none!important}body:not(.simple) .simp{display:none}body.simple .two{grid-template-columns:minmax(0,1fr)}
 .modes{max-width:440px;margin-top:16px}.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.acts .btn{padding:0 8px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px;margin-top:6px}.ctl .pair label{flex-direction:column;justify-content:flex-start;gap:4px;font-weight:400;font-size:13px;color:var(--soft)}
 #k-fi{transition:opacity .2s}
@@ -96,7 +96,7 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 @media(max-width:600px){.fig{min-height:320px}table{font-size:13px}th,td{padding:6px 4px}.row{grid-template-columns:minmax(0,1fr) 6em 5.5em}.row .bar{grid-column:1/-1;grid-row:2}}
 .seg2{grid-template-columns:1fr 1fr}
 .quip{margin:-6px 0 0;min-height:1.4em;font-size:14px;font-style:italic;color:var(--pink)}
-#seg-h,#seg-sl,#seg-ss{grid-template-columns:repeat(4,1fr)}
+#seg-h,#seg-sl,#seg-ss,#seg-ss2{grid-template-columns:repeat(4,1fr)}
 #seg-lz button{font-size:14px;padding:4px}
 .src{font-size:14px;color:var(--soft)}.src a{color:inherit}
 .ink .src{color:color-mix(in srgb,var(--bg) 75%,var(--ink))}
@@ -144,41 +144,52 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <div class="panel">
 <div class="grp key"><h3>Retirement</h3>
 <div class="ctl"><label for="ret">Retire at age <output id="o-ret"></output></label><input type="range" id="ret" min="8120" max="8260" step="4"></div>
-<div class="ctl"><label for="sav">Savings a year before kids <output id="o-sav"></output></label><input type="range" id="sav" min="0" max="120000" step="1000"></div>
-<div class="ctl"><label for="spd">Spending a year, kids aside <output id="o-spd"></output></label><input type="range" id="spd" min="30000" max="150000" step="1000"></div>
+<div class="ctl"><label for="sav"><span id="l-sav">Savings a year</span> <output id="o-sav"></output></label><input type="range" id="sav" min="0" max="120000" step="1000"></div>
+<div class="ctl"><label for="spd"><span id="l-spd">Spending a year</span> <output id="o-spd"></output></label><input type="range" id="spd" min="30000" max="150000" step="1000"></div>
 <div class="ctl"><label>Market returns, per year</label><div class="seg" id="seg-r">
 <button data-r="0.05">Low<small>5%</small></button><button data-r="0.07">Base<small>7%</small></button><button data-r="0.09">High<small>9%</small></button></div></div>
 <div class="ctl adv"><label>Target withdrawal rate</label><div class="seg" id="seg-w">
 <button data-w="0.04">4%<small>25×</small></button><button data-w="0.035">3.5%<small>28.6×</small></button><button data-w="0.03">3%<small>33×</small></button></div></div>
+<div class="ctl adv"><label>Spending from age 75</label><div class="seg" id="seg-late">
+<button data-late="1">Same</button><button data-late="0.85">15% less</button><button data-late="0.7">30% less</button></div></div>
 <div class="ctl"><label for="atage">Check your balance at age <output id="o-atage"></output></label><input type="range" id="atage" min="45" max="90" step="1"></div>
 <div class="out" aria-live="polite"><b id="out-v">–</b><span id="out-l"></span></div>
 <div class="acts"><button class="btn" id="reset">Reset numbers</button><button class="btn" id="share">Copy share link</button></div>
 <p class="note" id="share-n" style="margin:0;overflow-wrap:anywhere" aria-live="polite"></p>
 </div>
-<div class="grp"><h3>Kids</h3>
-<div class="ctl"><label for="kidn">Kids <output id="o-kidn"></output></label><input type="range" id="kidn" min="0" max="7" step="1"><p class="quip" id="quip" aria-live="polite"></p></div>
-<div class="ctl"><label>Years after the kid before</label><div class="gaps" id="gaps"></div><p class="note" id="kby" style="margin:6px 0 0"></p></div>
-<div class="ctl"><label>First kid born</label><div class="seg" id="seg-y">
+<div class="grp"><h3>Family</h3>
+<div class="ctl"><label>Filing status</label><div class="seg seg2" id="seg-fs">
+<button data-fs="single">Single</button><button data-fs="mfj">Married<small>filing jointly</small></button></div></div>
+<div class="ctl"><label>A partner adds a year<small style="font-weight:400;color:var(--soft)">to savings</small></label><div class="seg" id="seg-ps">
+<button data-ps="0">$0</button><button data-ps="20000">$20,000</button><button data-ps="40000">$40,000</button></div></div>
+<div class="ctl simp"><label>Social Security starts at</label><div class="seg" id="seg-ss2">
+<button data-ss="0">Off</button><button data-ss="62">62</button><button data-ss="67">67</button><button data-ss="70">70</button></div></div>
+<div class="ctl"><label for="kidn">Kids <output id="o-kidn"></output></label><input type="range" id="kidn" min="0" max="7" step="1"><p class="quip" id="quip" aria-live="polite"></p><p class="note" id="kidhint" style="margin:0"></p></div>
+<div class="ctl" id="ctl-gaps"><label>Years after the kid before</label><div class="gaps" id="gaps"></div><p class="note" id="kby" style="margin:6px 0 0"></p></div>
+<div class="ctl kidonly"><label>First kid born</label><div class="seg" id="seg-y">
 <button data-y="2028">2028</button><button data-y="2030">2030</button><button data-y="2032">2032</button></div></div>
-<div class="ctl"><label>Pay for college</label><div class="seg seg2" id="seg-c">
+<div class="ctl kidonly"><label>Pay for college</label><div class="seg seg2" id="seg-c">
 <button data-c="1">Yes<small>public, 4 years</small></button><button data-c="0">No</button></div></div>
-<div class="ctl adv"><label>Private school</label><div class="seg" id="seg-s">
+<div class="ctl adv kidonly"><label>Private school</label><div class="seg" id="seg-s">
 <button data-s="0">No</button><button data-s="1">K–12</button><button data-s="2">High school<small>grades 9–12</small></button></div></div>
-<div class="ctl adv"><label>Tuition a year, per kid</label><div class="seg" id="seg-t">
+<div class="ctl adv kidonly"><label>Tuition a year, per kid</label><div class="seg" id="seg-t">
 <button data-t="0">$0<small>public school</small></button><button data-t="28224">$28,224<small>San Francisco average</small></button><button data-t="50000">$50,000<small>top independent</small></button></div></div>
-<div class="ctl adv"><label>529 for each kid</label><div class="seg seg2" id="seg-e">
+<div class="ctl adv kidonly"><label>529 for each kid</label><div class="seg seg2" id="seg-e">
 <button data-e="1">Yes<small>$44,000 at birth</small></button><button data-e="0">No</button></div></div>
 </div>
 <div class="grp"><h3>Home</h3>
+<div class="ctl simp"><label for="rentr">Rent you pay now, a year <output id="o-rentr"></output></label><input type="range" id="rentr" min="0" max="120000" step="500"></div>
 <div class="ctl"><label>Buy a home</label><div class="seg" id="seg-h">
 <button data-h="0">No</button><button data-h="2028">2028</button><button data-h="2030">2030</button><button data-h="2032">2032</button></div></div>
 <div class="ctl"><label for="hp">Home price, today's $ <output id="o-hp"></output></label><input type="range" id="hp" min="600000" max="3000000" step="25000"></div>
-<div class="ctl adv"><label>Down payment</label><div class="seg" id="seg-down">
+<div class="ctl"><label>Down payment</label><div class="seg" id="seg-down">
 <button data-down="0.1">10%<small>adds PMI</small></button><button data-down="0.2">20%</button><button data-down="0.3">30%</button></div></div>
-<div class="ctl adv"><label for="mr">Mortgage rate, 30-year fixed <output id="o-mr"></output></label><input type="range" id="mr" min="3" max="10" step="0.01"></div>
-<div class="ctl adv"><label>Sell the home at</label><div class="seg" id="seg-sl">
+<div class="ctl"><label for="mr">Mortgage rate, 30-year fixed <output id="o-mr"></output></label><input type="range" id="mr" min="3" max="10" step="0.01"></div>
+<div class="ctl adv"><label>Home prices grow</label><div class="seg" id="seg-hg">
+<button data-hg="0">With inflation</button><button data-hg="0.01">1% faster</button><button data-hg="0.02">2% faster</button></div></div>
+<div class="ctl"><label>Sell the home at</label><div class="seg" id="seg-sl">
 <button data-sl="0">Never</button><button data-sl="55">55</button><button data-sl="60">60</button><button data-sl="65">65</button></div></div>
-<div class="ctl adv"><label>After selling</label><div class="seg seg2" id="seg-af">
+<div class="ctl"><label>After selling</label><div class="seg seg2" id="seg-af">
 <button data-af="1">Downsize<small>smaller home, no loan</small></button><button data-af="0">Rent<small>at today's rent</small></button></div></div>
 <div class="ctl adv"><label for="dp">Smaller home, today's $ <output id="o-dp"></output></label><input type="range" id="dp" min="300000" max="1500000" step="25000"></div>
 </div>
@@ -190,10 +201,8 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <div class="ctl"><label>Chart shows</label><div class="seg seg2" id="seg-v">
 <button data-v="real">Today's $</button><button data-v="nom">Nominal</button></div></div>
 </div>
-<div class="grp adv"><h3>Spending later</h3>
-<div class="ctl"><label>Spending from age 75</label><div class="seg" id="seg-late">
-<button data-late="1">Same</button><button data-late="0.85">15% less</button><button data-late="0.7">30% less</button></div></div>
-<div class="ctl"><label>One-off costs, today's $</label>
+<div class="grp adv"><h3>One-off costs</h3>
+<div class="ctl"><label>Big costs, today's $</label>
 <div class="pair"><label>At age<input type="number" inputmode="numeric" id="f-o1a" min="0" max="90" step="1"></label><label>Amount<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-o1v"></span></label></div>
 <div class="pair"><label>At age<input type="number" inputmode="numeric" id="f-o2a" min="0" max="90" step="1"></label><label>Amount<span class="money"><input type="text" inputmode="numeric" autocomplete="off" id="f-o2v"></span></label></div>
 <p class="note" style="margin:6px 0 0">A car, a wedding, a big trip. Leave the amount at 0 to skip one.</p></div>
@@ -203,10 +212,10 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <button data-hc="1">Included<small>until Medicare, then Medicare</small></button><button data-hc="0">Left out</button></div></div>
 <div class="ctl"><label>ACA subsidy before 65</label><div class="seg seg2" id="seg-aca">
 <button data-aca="1">On<small>when income qualifies</small></button><button data-aca="0">Off<small>full price</small></button></div></div>
+<div class="ctl"><label>Plan level before 65</label><div class="seg" id="seg-mt">
+<button data-mt="b">Bronze<small>cheaper, high deductible</small></button><button data-mt="s">Silver</button><button data-mt="g">Gold<small>pricier, low deductible</small></button></div></div>
 </div>
 <div class="grp adv"><h3>Taxes</h3>
-<div class="ctl"><label>Filing status</label><div class="seg seg2" id="seg-fs">
-<button data-fs="single">Single</button><button data-fs="mfj">Married<small>filing jointly</small></button></div></div>
 <div class="ctl"><label>State tax in retirement</label><div class="seg seg2" id="seg-ca">
 <button data-ca="1">California<small>2026 brackets</small></button><button data-ca="0">None<small>moved to a no-tax state</small></button></div></div>
 <div class="ctl"><label>Roth conversion ladder</label><div class="seg seg2" id="seg-l">
@@ -221,15 +230,16 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <button data-sc="1">In full</button><button data-sc="0.78">78%<small>trust-fund shortfall</small></button></div></div>
 <p class="note" id="ss-src" style="margin:0"></p>
 </div>
-<div class="grp adv"><h3>Work and partner</h3>
+<div class="grp adv"><h3>Work</h3>
 <div class="ctl"><label>Raises above inflation</label><div class="seg" id="seg-pr">
 <button data-pr="0">None</button><button data-pr="0.01">1%</button><button data-pr="0.02">2%</button></div></div>
-<div class="ctl"><label>A partner adds a year</label><div class="seg" id="seg-ps">
-<button data-ps="0">$0</button><button data-ps="20000">$20,000</button><button data-ps="40000">$40,000</button></div></div>
-<p class="note" style="margin:0">A partner's savings go to taxable investing until you retire. Set filing status and their Social Security above.</p>
+<div class="ctl"><label>Part-time work after you retire</label><div class="seg" id="seg-pt">
+<button data-pt="0">None</button><button data-pt="20000">$20,000<small>a year</small></button><button data-pt="40000">$40,000<small>a year</small></button></div></div>
+<div class="ctl"><label>Part-time work until</label><div class="seg" id="seg-pu">
+<button data-pu="55">55</button><button data-pu="60">60</button><button data-pu="65">65</button></div></div>
 </div>
 </div>
-<p class="note simp" style="margin-top:14px">Simple mode keeps everything else at sensible defaults: California tax, healthcare included, Social Security from 67 at 78%, a Roth ladder and all-stock investing. Anything you set in Advanced still counts. Switch to Advanced to see and change it all.</p>
+<p class="note simp" style="margin-top:14px">Simple mode keeps everything else at sensible defaults: California tax, healthcare included, Social Security at 78% of the full amount, a Roth ladder, all-stock investing and an $800,000 smaller home if you downsize. Anything you set in Advanced still counts. Switch to Advanced to see and change it all.</p>
 </div>
 </div></section>
 
@@ -281,7 +291,8 @@ ol.asks{padding-left:1.3em}ol.asks li{margin-bottom:8px}
 <li><b>Roth conversion ladder:</b> each year from the year after you retire until 54, the model converts enough to fill the 10% and 12% brackets, $66,500 in today's $. Each conversion can be withdrawn penalty-free after five years. Today's Roth balance is treated as contributions you can take out anytime.</li>
 <li><b>529s:</b> $44,000 in today's $ per kid in the birth year, which at 7% roughly covers public in-state college. Leftovers move to a Roth IRA up to $35,000 per kid, and the rest comes back to taxable after a 15% hit.</li>
 <li><b>California tax, Social Security, pay and selling the home:</b> set on the right, with the sources under the table on those four. Your pay is used for Social Security, raises and the mortgage-interest deduction.</li>
-<li><b>Healthcare and the ACA:</b> before 65 you buy a benchmark silver plan; with the subsidy on, you pay at most 2.10% to 9.96% of last year's income when it's 100% to 400% of the poverty line, and full price above that. A Roth ladder that fills the 12% bracket usually lands just above the cutoff for a single person, so the ladder setting can keep it under.</li>
+<li><b>Healthcare and the ACA:</b> before 65 you buy a benchmark silver plan; with the subsidy on, you pay at most 2.10% to 9.96% of last year's income when it's 100% to 400% of the poverty line, and full price above that. Bronze plans are set at about 82% of the silver premium with higher out-of-pocket costs, and gold at about 122% with lower ones, from 2026 Covered California prices. A Roth ladder that fills the 12% bracket usually lands just above the cutoff for a single person, so the ladder setting can keep it under.</li>
+<li><b>Part-time work:</b> pay after you retire, until the age you pick, is taxed as income with 7.65% payroll tax, and counts toward ACA income.</li>
 <li><b>Share links:</b> the link carries your numbers in the address itself. Nothing is stored on a server.</li>
 <li><b>Not modelled:</b> tax on dividends, Medi-Cal, states other than California, required minimum distributions, and a partner's own 401(k) or savings beyond the yearly amount you enter.</li>
 </ol>
@@ -293,19 +304,19 @@ let START={cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000,e529:0
 const B=[['taxable','Taxable brokerage','--c-tax'],['deferred','401(k)s','--c-def'],['roth','Roth IRA','--c-roth'],['hsa','HSAs','--c-hsa'],['e529','529s','--c-529'],['cash','Cash','--c-cash']];
 const KID=18000,COL=25850;let K401=23500,BY=1990,END=2080,NETRENT=36000;
 const KIDS=(n,y,g)=>{const a=[];let c=y;for(let i=0;i<n;i++){if(i)c+=(Array.isArray(g)?g[i-1]:g)||2;a.push(c);}return a;};
-const DEF={by:1990,b0:{cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000},k401:23500,rent:36000,rq:2040*4,r:0.07,save:40000,spend:70000,infl:0.025,wr:0.035,kids:0,col:1,ky:2030,ladder:1,hy:0,hp:1375000,hc:1,sch:0,tu:28224,e529:1,atage:90,view:'real',kgs:[2,2,2,2,2,2],mode:'simple',fs:'single',aca:1,lz:'b12',rc:0,hsac:0,match:0,basis:120000,ssown:0,pss:0,late:1,o1a:0,o1v:0,o2a:0,o2v:0,bm:0,down:0.2,mrate:0.0721,pay:120000,sell:0,af:1,dp:800000,ca:1,ss:67,sc:0.78,pr:0,ps:0};
+const DEF={by:1990,b0:{cash:40000,taxable:200000,deferred:250000,roth:60000,hsa:20000},k401:23500,rent:36000,rq:2040*4,r:0.07,save:40000,spend:70000,infl:0.025,wr:0.035,kids:0,col:1,ky:2030,ladder:1,hy:0,hp:1375000,hc:1,sch:0,tu:28224,e529:1,atage:90,view:'real',kgs:[2,2,2,2,2,2],mode:'simple',mt:'s',hg:0,pt:0,pu:60,fs:'single',aca:1,lz:'b12',rc:0,hsac:0,match:0,basis:120000,ssown:0,pss:0,late:1,o1a:0,o1v:0,o2a:0,o2v:0,bm:0,down:0.2,mrate:0.0721,pay:120000,sell:0,af:1,dp:800000,ca:1,ss:67,sc:0.78,pr:0,ps:0};
 const LTCG=0.15,C529=44000,ROLL529=35000,BOND=0.045;let GAIN0=0.40;
 function colCost(y,kids,col){let c=0;if(col)for(const b of kids){const a=y-b;if(a>=18&&a<=21)c+=COL;}return c;}
 let DP=0.20,MR=0.0721;const CC=0.02,PT=0.012,UP=0.01;let RENTPAID=36000;
 const BEN40=633*12,MEDI=(202.90+250)*12,OOPA=2000,OOPK=1000;
 const AF=[[21,1.0],[30,1.135],[40,1.278],[45,1.357],[50,1.786],[55,2.230],[60,2.714],[64,3.0]];
 const fac=a=>{if(a<15)return 0.765;if(a<21)return 0.9;if(a>=64)return 3;for(let k=1;k<AF.length;k++)if(a<=AF[k][0]){const[x0,y0]=AF[k-1],[x1,y1]=AF[k];return y0+(y1-y0)*(a-x0)/(x1-x0);}return 3;};
-const hcSelf=a=>a>=65?MEDI+OOPA:BEN40*fac(a)/1.278+OOPA;
-function hcYear(y,kids,two){const a=y-BY;let c=hcSelf(a)*(two?2:1);for(const b of kids){const k=y-b;if(k>=0&&k<=25)c+=BEN40*fac(k)/1.278+OOPK;}return c;}
+let PM=1,OM=1;const hcSelf=a=>a>=65?MEDI+OOPA:BEN40*PM*fac(a)/1.278+OOPA*OM;
+function hcYear(y,kids,two){const a=y-BY;let c=hcSelf(a)*(two?2:1);for(const b of kids){const k=y-b;if(k>=0&&k<=25)c+=BEN40*PM*fac(k)/1.278+OOPK*OM;}return c;}
 function schoolYear(y,kids,sch,tu){if(!sch)return 0;let c=0;for(const b of kids){const k=y-b;if(sch==1?(k>=5&&k<=17):(k>=14&&k<=17))c+=tu;}return c;}
 const QL=rq=>'Q'+(rq%4+1)+' '+Math.floor(rq/4),AGE=rq=>Math.floor(rq/4)-BY;
 let st={...DEF};
-const OPT={view:['real','nom'],mode:['simple','advanced'],fs:['single','mfj'],lz:['b12','aca']};
+const OPT={view:['real','nom'],mode:['simple','advanced'],fs:['single','mfj'],lz:['b12','aca'],mt:['b','s','g']};
 function clean(x){const o={};if(!x||typeof x!=='object')return o;for(const k in DEF){if(!(k in x))continue;const d=DEF[k],v=x[k];
  if(k==='b0'){if(v&&typeof v==='object'){o.b0={};for(const j in DEF.b0){const n=+v[j];if(isFinite(n)&&n>=0)o.b0[j]=n;}}}
  else if(Array.isArray(d)){if(Array.isArray(v))o[k]=d.map((z,i)=>{const n=Math.round(+v[i]);return n>=1&&n<=6?n:z;});}
@@ -336,10 +347,10 @@ const SSB1=1286,SSB2=7749,SSMAX=184500,SSCF={62:0.7,67:1,70:1.24};
 function ssAnnual(o){if(!o.ss)return 0;const cf=(SSCF[o.ss]||1)*(o.sc||1),ps=(o.pss||0)*cf;if(o.ssown>0)return o.ssown*cf+ps;const a0=Y0-BY,ra=AGE(o.rq),e=[];for(let a=22;a<ra;a++){const pay=a<a0?o.pay*0.65:o.pay*Math.pow(1+(o.pr||0),a-a0);e.push(Math.min(SSMAX,pay));}
  e.sort((x,y)=>y-x);const aime=e.slice(0,35).reduce((s,v)=>s+v,0)/35/12;const pia=0.9*Math.min(aime,SSB1)+0.32*Math.max(0,Math.min(aime,SSB2)-SSB1)+0.15*Math.max(0,aime-SSB2);return pia*12*cf+ps;}
 const SALT=y=>y>=2030?10000:40000*Math.pow(1.01,Math.max(0,y-2025)),SELL=0.06;
-function sim(o){setFS(o.fs);const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const out=[];const kids=KIDS(o.kids,o.ky,o.kgs);let broke=null,early=null,bridgeEnd=null,pen=0,lockDraw=null;
+function sim(o){setFS(o.fs);PM=o.mt==='b'?0.82:o.mt==='g'?1.22:1;OM=o.mt==='b'?1.75:o.mt==='g'?0.6:1;const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const out=[];const kids=KIDS(o.kids,o.ky,o.kgs);let broke=null,early=null,bridgeEnd=null,pen=0,lockDraw=null;
  let basis=START.roth,rungs=[],yrInc=0,taxDue=0,conv=[],convTax=0,taxAll=0;const ry=Math.floor(o.rq/4);
  let H=null,H1=null,hcAll=0,schAll=0,houseAll=0;const hq=o.hy?o.hy*4:Infinity;
- let bought=false,rentAgain=false,sale=null,yrGain=0,yrSS=0,yrInt=0,yrPT=0,stAll=0,midAll=0,ssAll=0,lastCA=0,pmR=0,pgR=0,acaAll=0,oneAll=0;const SSA=ssAnnual(o),a0=Y0-BY,sellY=o.hy&&o.sell?BY+o.sell:0,penF=o.ca?0.875:0.9;
+ let bought=false,rentAgain=false,sale=null,yrGain=0,yrSS=0,yrInt=0,yrPT=0,stAll=0,midAll=0,ssAll=0,lastCA=0,pmR=0,pgR=0,acaAll=0,oneAll=0,ptAll=0;const SSA=ssAnnual(o),a0=Y0-BY,sellY=o.hy&&o.sell?BY+o.sell:0,penF=o.ca?0.875:0.9;
  let tb=START.taxable*(1-GAIN0),cgt=0,in529=0,col529=0,left529=null,rolled=false;const use529=o.e529&&o.col&&kids.length;const lastCol=kids.length?Math.max(...kids)+21:0;
  GRID.forEach((p,i)=>{const ret=p.y*4+p.q-1>o.rq;const age=p.y-BY;const af=age+(p.q*3-1)/12;
   if(i>0){const f=p.f;
@@ -374,7 +385,7 @@ function sim(o){setFS(o.fs);const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const
    const kc=kidCost(p.y,kids,o.col)*I*f/4+sc-from529+fund;
    let hcost=0;const qi=p.y*4+p.q-1;
    if(qi>=hq&&!bought){bought=true;const Pn=o.hp*I,L=Pn*(1-DP),mr=MR/12;H={Pn,v:Pn,L,L0:L,pmt:L*mr/(1-Math.pow(1+mr,-360)),m:0,y0:p.y,basis:Pn*(1+CC)};H1=H;need+=Pn*(DP+CC);houseAll+=Pn*(DP+CC)/I;}
-   else if(H)H.v*=Math.pow(1+inf,f/4);
+   else if(H)H.v*=Math.pow((1+inf)*(1+(o.hg||0)),f/4);
    if(H&&sellY&&p.y===sellY&&p.q===1&&!sale){const gross=H.v*(1-SELL),gain=Math.max(0,gross-H.basis-EXCL),fedG=gain*LTCG;yrGain+=gain;const net=gross-H.L-fedG;let rest=net;
     if(o.af){const Pn=o.dp*I,cost=Pn*(1+CC);rest=net-cost;H={Pn,v:Pn,L:0,L0:0,pmt:0,m:360,y0:p.y,basis:cost};houseAll+=cost/I;}else{H=null;rentAgain=true;}
     if(rest>=0){b.taxable+=rest;tb+=rest;}else need+=-rest;houseAll-=net/I;sale={age,label:p.label,net:net/I,gain:gain/I,down:o.af?o.dp:0};}
@@ -389,6 +400,7 @@ function sim(o){setFS(o.fs);const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const
     if(gap)need+=(o.spend*I*f/4)+kc;
     else{const dc=Math.min(o.save,K401)*I*f/4;b.deferred+=dc;const mt=(o.match||0)*I*f/4,rc=(o.rc||0)*I*f/4,hs=(o.hsac||0)*I*f/4;b.deferred+=mt;b.roth+=rc;basis+=rc;b.hsa+=hs;const up=(o.pay*(Math.pow(1+(o.pr||0),Math.max(0,af-a0))-1)*0.6+(o.ps||0))*I*f/4;const rest=o.save*I*f/4+up-dc-rc-hs-kc-hcost;if(rest>=0){b.taxable+=rest;tb+=rest;}else need+=-rest;}}
    else need+=o.spend*(af>=75?(o.late||1):1)*I*f/4+kc+hcost;
+   if(ret&&o.pt>0&&af<o.pu){const wq=o.pt*I*f/4;yrInc+=wq;need-=wq*(1-0.0765);ptAll+=wq/I;}
    if(SSA&&af>=o.ss){const sq=SSA*I*f/4;yrSS+=sq;ssAll+=sq/I;need-=sq;}
    if(hc>0){const t=Math.min(b.hsa,hc);b.hsa-=t;need+=hc-t;}
    if(need<0){b.cash-=need;need=0;}
@@ -403,7 +415,7 @@ function sim(o){setFS(o.fs);const rAge=AGE(o.rq)+0.25;let b={...START},I=1;const
   const tot=b.cash+b.taxable+b.deferred+b.roth+b.hsa+b.e529;out.push({...p,...b,tot,I,real:tot/I,ret,age,eq:H?H.v-H.L:0,loan:H?H.L:0});});
  const yr=Math.floor(o.rq/4)+1,hcR=o.hc?hcSelf(yr-BY)*(o.fs==='mfj'?2:1):0,hb=o.hy&&o.hy<=yr;
  const target=(o.spend+(hb?(PT+UP)*o.hp-NETRENT:0)+hcR)/o.wr;const pre=out.filter(p=>!p.ret);const fi=pre.find(p=>p.real>=target);const atRet=pre[pre.length-1];
- return {pts:out,fi:fi?fi.label:'Not by '+QL(o.rq),fiHit:!!fi,atRet,end:out[out.length-1],target,broke,early,bridgeEnd,pen,lockDraw,conv,convTax,taxAll,hcAll,schAll,houseAll,hcR,H:H1,cgt,sale,ssA:SSA,stAll,midAll,ssAll,acaAll,oneAll,in529,col529,left529};}
+ return {pts:out,fi:fi?fi.label:'Not by '+QL(o.rq),fiHit:!!fi,atRet,end:out[out.length-1],target,broke,early,bridgeEnd,pen,lockDraw,conv,convTax,taxAll,hcAll,schAll,houseAll,hcR,H:H1,cgt,sale,ssA:SSA,stAll,midAll,ssAll,acaAll,oneAll,ptAll,in529,col529,left529};}
 const M=v=>{const a=Math.abs(v);return (v<0?'-':'')+(a>=999500?'$'+(a/1e6).toFixed(2)+'M':'$'+Math.round(a/1e3)+'k');};
 const D=v=>'$'+Math.round(v).toLocaleString('en-US');
 const LAST=r=>r.broke?`Runs out at ${r.broke.age}`:`${M(r.end.real)} left at 90`;
@@ -454,14 +466,15 @@ function runMC(o){const key=o.r+'|'+END+'|'+Y0;if(PK!==key){PATHS=mcPaths(o.r,NM
  $('k-fi').textContent=pc+'%';$('k-fi').style.opacity=1;$('k-fi-l').textContent=`Chance the money lasts to 90 across ${NMC} random markets. Middle case: ${mid>0?M(mid)+' left':'runs out'}; bad 1-in-10: ${lo>0?M(lo)+' left':'runs out'}`;}
 const pressed=(id,attr,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[attr])===String(v)));
 function render(){
- apply();document.body.classList.toggle('simple',st.mode==='simple');
+ apply();document.body.classList.toggle('simple',st.mode==='simple');document.body.classList.toggle('nokids',st.kids==0);document.body.classList.toggle('lt2',st.kids<2);
+ $('kidhint').textContent=st.kids==0?'No kids in this plan. Each kid adds about $18,000 a year to age 17, plus college if you pick it.':'';
  for(const k of ['cash','taxable','deferred','roth','hsa']){const el=$('f-'+k);if(document.activeElement!==el)el.value=fmtN(st.b0[k]);}
  if(document.activeElement!==$('f-by'))$('f-by').value=st.by;for(const k of ['k401','rent','pay','basis','match','rc','hsac','ssown','pss','o1v','o2v']){const el=$('f-'+k);if(document.activeElement!==el)el.value=fmtN(st[k]);}for(const k of ['o1a','o2a']){const el=$('f-'+k);if(document.activeElement!==el)el.value=st[k]||'';}
  $('nw').textContent=`Net worth today: ${D(START.cash+START.taxable+START.deferred+START.roth+START.hsa)}, age ${Y0-BY}.`;
  const o={...st};const RL=QL(st.rq)+', age '+AGE(st.rq);
  cur={base:sim(o),lo:sim({...o,r:0.05}),hi:sim({...o,r:0.09})};const bs=cur.base,ar=bs.atRet;
- $('o-ret').textContent=AGE(st.rq)+', end of '+QL(st.rq);$('ret').value=st.rq;$('o-sav').textContent=D(st.save);$('sav').value=st.save;$('o-spd').textContent=D(st.spend);$('spd').value=st.spend;
- pressed('seg-r','r',st.r);pressed('seg-w','w',st.wr);pressed('seg-i','i',st.infl);pressed('seg-v','v',st.view);$('kidn').value=st.kids;{const gs=st.kgs.slice(0,Math.max(0,st.kids-1)),same=gs.every(g=>g===gs[0]);$('o-kidn').textContent=st.kids==0?'None':st.kids+(st.kids>1?(same?`, ${gs[0]} year${gs[0]>1?'s':''} apart`:', spacing varies'):'');const gp=$('gaps');if(gp.dataset.n!==String(st.kids)){gp.dataset.n=st.kids;gp.innerHTML=st.kids<2?'':Array.from({length:st.kids-1},(_,i)=>`<label>Kid ${i+2}<select aria-label="Kid ${i+2}, years after kid ${i+1}" data-i="${i}">${[1,2,3,4,5,6].map(v=>`<option value="${v}">${v}</option>`).join('')}</select></label>`).join('');}gp.querySelectorAll('select').forEach(x=>{x.value=st.kgs[+x.dataset.i];});}{const kl=KIDS(st.kids,st.ky,st.kgs);$('kby').textContent=st.kids==0?'':(st.kids==1?'Born ':'Born in ')+(kl.length>2?kl.slice(0,-1).join(', ')+' and '+kl[kl.length-1]:kl.join(' and '))+(st.kids<2?'. Add a second kid to set the spacing.':'.');}$('quip').textContent=QUIP[st.kids]||'';pressed('seg-c','c',st.col);pressed('seg-y','y',st.ky);pressed('seg-l','l',st.ladder);pressed('seg-s','s',st.sch);pressed('seg-t','t',st.sch?st.tu:0);pressed('seg-h','h',st.hy);pressed('seg-hc','hc',st.hc);pressed('seg-e','e',st.e529);pressed('seg-sl','sl',st.sell);pressed('seg-mode','mode',st.mode);pressed('seg-fs','fs',st.fs);pressed('seg-aca','aca',st.aca);pressed('seg-lz','lz',st.lz);pressed('seg-late','late',st.late);pressed('seg-bm','bm',st.bm);pressed('seg-down','down',st.down);$('o-mr').textContent=(st.mrate*100).toFixed(2)+'%';$('mr').value=(st.mrate*100).toFixed(2);$('ss-src').textContent=st.ssown>0?`Uses the ${D(st.ssown)} from your ssa.gov statement${st.pss>0?' plus your partner\'s':''}.`:`Estimated from your pay: about ${D(cur.base.ssA)} a year in today's $. Enter your ssa.gov figure above to replace it.`;pressed('seg-af','af',st.af);pressed('seg-ca','ca',st.ca);pressed('seg-ss','ss',st.ss);pressed('seg-sc','sc',st.sc);pressed('seg-pr','pr',st.pr);pressed('seg-ps','ps',st.ps);$('o-dp').textContent=D(st.dp);$('dp').value=st.dp;if($('pay')){$('o-pay').textContent=D(st.pay);$('pay').value=st.pay;}$('o-hp').textContent=D(st.hp);$('hp').value=st.hp;
+ $('o-ret').textContent=AGE(st.rq)+', end of '+QL(st.rq);$('ret').value=st.rq;$('l-sav').textContent=st.kids||st.hy?`Savings a year, before ${st.kids&&st.hy?'kid and home':st.kids?'kid':'home'} costs`:'Savings a year';$('l-spd').textContent=st.kids?'Spending a year, kids aside':'Spending a year';$('o-sav').textContent=D(st.save);$('sav').value=st.save;$('o-spd').textContent=D(st.spend);$('spd').value=st.spend;
+ pressed('seg-r','r',st.r);pressed('seg-w','w',st.wr);pressed('seg-i','i',st.infl);pressed('seg-v','v',st.view);$('kidn').value=st.kids;{const gs=st.kgs.slice(0,Math.max(0,st.kids-1)),same=gs.every(g=>g===gs[0]);$('o-kidn').textContent=st.kids==0?'None':st.kids+(st.kids>1?(same?`, ${gs[0]} year${gs[0]>1?'s':''} apart`:', spacing varies'):'');const gp=$('gaps');if(gp.dataset.n!==String(st.kids)){gp.dataset.n=st.kids;gp.innerHTML=st.kids<2?'':Array.from({length:st.kids-1},(_,i)=>`<label>Kid ${i+2}<select aria-label="Kid ${i+2}, years after kid ${i+1}" data-i="${i}">${[1,2,3,4,5,6].map(v=>`<option value="${v}">${v}</option>`).join('')}</select></label>`).join('');}gp.querySelectorAll('select').forEach(x=>{x.value=st.kgs[+x.dataset.i];});}{const kl=KIDS(st.kids,st.ky,st.kgs);$('kby').textContent=st.kids==0?'':(st.kids==1?'Born ':'Born in ')+(kl.length>2?kl.slice(0,-1).join(', ')+' and '+kl[kl.length-1]:kl.join(' and '))+(st.kids<2?'. Add a second kid to set the spacing.':'.');}$('quip').textContent=QUIP[st.kids]||'';pressed('seg-c','c',st.col);pressed('seg-y','y',st.ky);pressed('seg-l','l',st.ladder);pressed('seg-s','s',st.sch);pressed('seg-t','t',st.sch?st.tu:0);pressed('seg-h','h',st.hy);pressed('seg-hc','hc',st.hc);pressed('seg-e','e',st.e529);pressed('seg-sl','sl',st.sell);pressed('seg-mode','mode',st.mode);pressed('seg-mt','mt',st.mt);pressed('seg-ss2','ss',st.ss);pressed('seg-hg','hg',st.hg);$('o-rentr').textContent=D(st.rent);$('rentr').value=st.rent;pressed('seg-pt','pt',st.pt);pressed('seg-pu','pu',st.pu);pressed('seg-fs','fs',st.fs);pressed('seg-aca','aca',st.aca);pressed('seg-lz','lz',st.lz);pressed('seg-late','late',st.late);pressed('seg-bm','bm',st.bm);pressed('seg-down','down',st.down);$('o-mr').textContent=(st.mrate*100).toFixed(2)+'%';$('mr').value=(st.mrate*100).toFixed(2);$('ss-src').textContent=st.ssown>0?`Uses the ${D(st.ssown)} from your ssa.gov statement${st.pss>0?' plus your partner\'s':''}.`:`Estimated from your pay: about ${D(cur.base.ssA)} a year in today's $. Enter your ssa.gov figure above to replace it.`;pressed('seg-af','af',st.af);pressed('seg-ca','ca',st.ca);pressed('seg-ss','ss',st.ss);pressed('seg-sc','sc',st.sc);pressed('seg-pr','pr',st.pr);pressed('seg-ps','ps',st.ps);$('o-dp').textContent=D(st.dp);$('dp').value=st.dp;if($('pay')){$('o-pay').textContent=D(st.pay);$('pay').value=st.pay;}$('o-hp').textContent=D(st.hp);$('hp').value=st.hp;
  const pct=Math.round(ar.real/bs.target*100),wr=(st.wr*100).toFixed(1).replace('.0','');
  const who=st.kids==0?'with no kids':st.kids==1?'with one kid born in '+st.ky:st.kids==2?'with kids born in '+KIDS(2,st.ky,st.kgs).join(' and '):'with '+st.kids+' kids, the first born in '+st.ky;
  $('headline').textContent=bs.broke?`Retiring at ${AGE(st.rq)} ${who}, the money runs out at ${bs.broke.age}`:`Retiring at ${AGE(st.rq)} ${who}, the money lasts past 90`;
@@ -490,8 +503,8 @@ function render(){
   $('choices').innerHTML='<thead><tr><th>Adds</th><th>At retirement</th><th>Of target</th><th>Base 7%: lasts to</th><th>Low 5%: lasts to</th></tr></thead><tbody>'+rows.map(([n,x])=>{const a=sim({...base,...x}),l=sim({...base,...x,r:0.05});const on=(x.hc?1:0)==(st.hc?1:0)&&(x.hy||0)==(st.hy||0)&&(x.sch||0)==(st.sch||0);return `<tr class="${on?'cur':''}"><td>${n}</td><td>${M(a.atRet.real)}</td><td>${Math.round(a.atRet.real/a.target*100)}%</td><td>${LAST(a)}</td><td>${LAST(l)}</td></tr>`;}).join('')+'</tbody>';
   if(bs.H){const H=bs.H;$('house-n').innerHTML=`<b>This home:</b> ${D(H.Pn)} in ${st.hy} (${D(st.hp)} today), ${D(H.Pn*(DP+CC))} down with closing costs, and a ${D(H.pmt*12)} a year mortgage, fixed for 30 years. Property tax and upkeep add about ${D((PT+UP)*H.Pn)} in the first year, while your rent, net of rent you collect, stops. Home equity at retirement: ${M(ar.eq/ar.I)} in today's $. ${bs.sale?`Selling at ${bs.sale.age} frees ${M(bs.sale.net)} in today's $ after the 6% selling cost, paying off the loan and federal tax on the gain${bs.sale.down?`, and ${M(bs.sale.down*(1+CC))} of it buys the smaller home outright`:`, and rent starts again at ${D(RENTPAID)} a year`}.`:'The home is never sold; pick an age under Sell the home to free the equity.'}${bs.midAll>1?` Deducting mortgage interest and property tax cuts taxes by about ${M(bs.midAll)} in all, today's $.`:''}`;}else $('house-n').innerHTML='';}
 
- { const X=[['Your settings',{}],[st.ca?'No state tax in retirement':'California tax in retirement',{ca:st.ca?0:1}],['No Social Security',{ss:0}],['Social Security at 62',{ss:62}],['Social Security at 67',{ss:67}],['Social Security at 70',{ss:70}],['Social Security paid in full',{sc:1}],['Raises 1% above inflation',{pr:0.01}],['Raises 2% above inflation',{pr:0.02}],['A partner adds $20,000 a year',{ps:20000}],[st.fs==='mfj'?'Filing single':'Married filing jointly',{fs:st.fs==='mfj'?'single':'mfj'}],[st.aca?'No ACA subsidy':'With the ACA subsidy',{aca:st.aca?0:1}],['Roth ladder kept under the ACA cutoff',{lz:'aca'}],['30% in bonds by retirement',{bm:0.3}],['Spending 15% less from 75',{late:0.85}]];
-  if(st.hy)X.push(['Never sell the home',{sell:0}],['Sell at 60, downsize to $800k',{sell:60,af:1,dp:800000}],['Sell at 60, then rent',{sell:60,af:0}]);
+ { const X=[['Your settings',{}],[st.ca?'No state tax in retirement':'California tax in retirement',{ca:st.ca?0:1}],['No Social Security',{ss:0}],['Social Security at 62',{ss:62}],['Social Security at 67',{ss:67}],['Social Security at 70',{ss:70}],['Social Security paid in full',{sc:1}],['Raises 1% above inflation',{pr:0.01}],['Raises 2% above inflation',{pr:0.02}],['A partner adds $20,000 a year',{ps:20000}],[st.fs==='mfj'?'Filing single':'Married filing jointly',{fs:st.fs==='mfj'?'single':'mfj'}],[st.aca?'No ACA subsidy':'With the ACA subsidy',{aca:st.aca?0:1}],['Roth ladder kept under the ACA cutoff',{lz:'aca'}],['30% in bonds by retirement',{bm:0.3}],['Spending 15% less from 75',{late:0.85}],['Part-time work, $20,000 a year to 60',{pt:20000,pu:60}],[st.mt==='b'?'Silver health plan':'Bronze health plan',{mt:st.mt==='b'?'s':'b'}]];
+  if(st.hy)X.push(['Home prices grow 1% faster than inflation',{hg:0.01}],['Never sell the home',{sell:0}],['Sell at 60, downsize to $800k',{sell:60,af:1,dp:800000}],['Sell at 60, then rent',{sell:60,af:0}]);
   const rows=X.filter(([,x],i)=>i===0||Object.keys(x).some(k=>x[k]!==st[k]));
   $('extras').innerHTML='<thead><tr><th>Change</th><th>At retirement</th><th>Taxes</th><th>Base: lasts to</th><th>Low 5%: lasts to</th></tr></thead><tbody>'+rows.map(([n,x],i)=>{const a=i?sim({...o,...x}):bs,l=sim({...o,...x,r:0.05});return `<tr class="${i?'':'cur'}"><td>${n}</td><td>${M(a.atRet.real)}</td><td>${M(a.taxAll+a.stAll)}</td><td>${LAST(a)}</td><td>${LAST(l)}</td></tr>`;}).join('')+'</tbody>';
   $('ss-n').innerHTML=`Social Security: ${st.ss?`about ${D(bs.ssA)} a year in today's $ from ${st.ss}${st.sc<1?', after the 78% cut':''}`:'switched off'}. It's worked out from ${D(st.pay)} a year of pay from now until you retire, 65% of that for earlier years from age 22, capped at the $184,500 wage base, averaged over your top 35 years and run through the 2026 benefit formula with bend points of $1,286 and $7,749 (<a href="https://www.ssa.gov/oact/cola/piaformula.html">SSA</a>). Claiming at 62 pays 70% of the age-67 amount and at 70 it pays 124%. The 2026 Trustees Report expects the retirement trust fund to run short in late 2032, after which about 78% of benefits could be paid unless Congress acts (<a href="https://crr.bc.edu/?p=55788">CRR</a>). Up to 85% of benefits count for federal tax; California doesn't tax them. California tax uses the 2026 brackets, $5,900 standard deduction and $158 exemption credit (<a href="https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html">FTB</a>) on 401(k) withdrawals, conversions and realized gains, including gains on a home sale, plus 2.5% on early 401(k) withdrawals. Home: mortgage interest on up to $750,000 of debt is deductible federally ($1M in California), and property tax counts under the SALT cap of $40,400 in 2026, rising 1% a year, then $10,000 from 2030 (<a href="https://tax.thomsonreuters.com/news/what-obbb-means-for-your-clients-itemized-deductions/">Thomson Reuters</a>). Itemizing only helps when it beats the standard deduction; while you work the saving goes into taxable investing. A sale costs 6%, and the first $250,000 of gain is tax-free. Raises are above inflation and the after-tax part, about 60%, is saved. A partner's amount goes to taxable investing until you retire. Married filing jointly uses the 2026 joint brackets, a $32,200 federal and $11,800 California standard deduction, the joint Social Security tax thresholds and a $500,000 home-sale exclusion. ACA help uses the 2026 poverty line, $15,960 for one person and $5,680 for each extra (<a href="https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines">HHS</a>).`;}
@@ -516,7 +529,7 @@ $('spd').oninput=e=>{st.spend=+e.target.value;render();};
 $('hp').oninput=e=>{st.hp=+e.target.value;render();};
 $('atage').oninput=e=>{st.atage=+e.target.value;render();};
 const seg=(id,key,num)=>{$(id).onclick=e=>{const b=e.target.closest('button');if(b){const v=Object.values(b.dataset)[0];st[key]=num?+v:v;render();}};};
-seg('seg-r','r',1);seg('seg-w','wr',1);seg('seg-i','infl',1);seg('seg-v','view',0);$('kidn').oninput=e=>{st.kids=+e.target.value;render();};seg('seg-c','col',1);seg('seg-mode','mode',0);seg('seg-fs','fs',0);seg('seg-aca','aca',1);seg('seg-lz','lz',0);seg('seg-late','late',1);seg('seg-bm','bm',1);seg('seg-down','down',1);$('gaps').onchange=e=>{const x=e.target.closest('select');if(!x)return;const g=[...st.kgs];g[+x.dataset.i]=+x.value;st.kgs=g;render();};seg('seg-y','ky',1);seg('seg-l','ladder',1);seg('seg-s','sch',1);$('seg-t').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.t;if(!v)st.sch=0;else{st.tu=v;if(!st.sch)st.sch=1;}render();};seg('seg-h','hy',1);seg('seg-hc','hc',1);seg('seg-e','e529',1);seg('seg-sl','sell',1);seg('seg-af','af',1);seg('seg-ca','ca',1);seg('seg-ss','ss',1);seg('seg-sc','sc',1);seg('seg-pr','pr',1);seg('seg-ps','ps',1);$('dp').oninput=e=>{st.dp=+e.target.value;render();};if($('pay'))$('pay').oninput=e=>{st.pay=+e.target.value;render();};
+seg('seg-r','r',1);seg('seg-w','wr',1);seg('seg-i','infl',1);seg('seg-v','view',0);$('kidn').oninput=e=>{st.kids=+e.target.value;render();};seg('seg-c','col',1);seg('seg-mode','mode',0);seg('seg-mt','mt',0);seg('seg-ss2','ss',1);seg('seg-hg','hg',1);$('rentr').oninput=e=>{st.rent=+e.target.value;render();};seg('seg-pt','pt',1);seg('seg-pu','pu',1);seg('seg-fs','fs',0);seg('seg-aca','aca',1);seg('seg-lz','lz',0);seg('seg-late','late',1);seg('seg-bm','bm',1);seg('seg-down','down',1);$('gaps').onchange=e=>{const x=e.target.closest('select');if(!x)return;const g=[...st.kgs];g[+x.dataset.i]=+x.value;st.kgs=g;render();};seg('seg-y','ky',1);seg('seg-l','ladder',1);seg('seg-s','sch',1);$('seg-t').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.t;if(!v)st.sch=0;else{st.tu=v;if(!st.sch)st.sch=1;}render();};seg('seg-h','hy',1);seg('seg-hc','hc',1);seg('seg-e','e529',1);seg('seg-sl','sell',1);seg('seg-af','af',1);seg('seg-ca','ca',1);seg('seg-ss','ss',1);seg('seg-sc','sc',1);seg('seg-pr','pr',1);seg('seg-ps','ps',1);$('dp').oninput=e=>{st.dp=+e.target.value;render();};if($('pay'))$('pay').oninput=e=>{st.pay=+e.target.value;render();};
 $('reset').onclick=()=>{st={...DEF,b0:{...DEF.b0},mode:st.mode};$('share-n').textContent='';render();};
 render();
 }
