@@ -1,2 +1,2 @@
 # stoiven.github.io
-Side Projects :) 
+Side Projects
