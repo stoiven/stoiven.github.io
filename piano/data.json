@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updated": "2026-12-28",
+  "goal": { "min_per_day": 45, "max_per_day": 60 },
+  "cm7": {
+    "target": "2027-03-01",
+    "pieces": [
+      { "piece": "Bach BWV 936", "title": "Bach, Short Prelude in D (BWV 936)", "ready": 90, "memorized": 100, "as_of": "2026-12-24" },
+      { "piece": "Kuhlau Sonatina", "title": "Kuhlau, Sonatina Op. 20 No. 1, Allegro", "ready": 95, "memorized": 100, "as_of": "2026-12-24" },
+      { "piece": "Chopin Raindrop", "title": "Chopin, \"Raindrop\" Prelude", "ready": 80, "memorized": 80, "as_of": "2026-12-24" },
+      { "piece": "Minsky", "title": "Minsky, Sentimental Thoughts", "ready": 10, "memorized": null, "as_of": "2026-12-24" }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-27",
+      "total": 31,
+      "sessions": [
+        {
+          "start": null,
+          "minutes": 31,
+          "pieces": [
+            { "piece": "Chopin Raindrop", "minutes": 13 },
+            { "piece": "You've Got a Friend in Me", "minutes": 10 },
+            { "piece": "Kuhlau Sonatina", "minutes": 3 },
+            { "piece": "Bach BWV 936", "minutes": 2 },
+            { "piece": "Scales and Hanon", "minutes": 3, "guess": true }
+          ]
+        }
+      ],
+      "notes": {
+        "well": ["Kuhlau and Bach played start to finish with no long pauses."],
+        "fix": ["Chopin: going from bar 2 into bar 3 from memory.", "Start Minsky."]
+      }
+    }
+  ]
+}

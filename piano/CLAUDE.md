@@ -1,0 +1,17 @@
+# Piano Progress (piano/)
+
+Steven's piano practice page. `index.html` is plain HTML/JS and never needs editing for new data; it reads `piano/data.json` and draws everything from it.
+
+## data.json
+- `updated` (YYYY-MM-DD), `goal` {min_per_day, max_per_day}.
+- `cm7` {target date, pieces[{piece, title, ready %, memorized % or null, as_of}]}: Steven's own estimates. Change only when he gives new numbers.
+- `days[]`: one entry per date {date, total, sessions[{start "HH:MM" or null, minutes, pieces[{piece, minutes, guess?}]}], notes {well[], fix[]}}. Replace an entry for the same date rather than adding a second.
+- Piece names must match exactly so charts group: Bach BWV 936, Kuhlau Sonatina, Chopin Raindrop, Minsky, Liebestraum, Giorno's Theme, You've Got a Friend in Me, Pretender, Scales and Hanon.
+- Source of truth for the log is Steven's Google Doc "Piano Practice Log (Jamcorder)", written nightly by the recap on his Mac. The Mac can't push here.
+
+## Page behavior
+- Fewer than 14 real days: fills the last 8 weeks with seeded sample days, drawn fainter, with a banner and a "Real log only" switch. 14+ real days: starts on real data only.
+- Same Forest Evening theme as the home page (scene block copied in, dimmed to .45 like the planner). Session colors #35b386, #c4922a, #8a8cf2 were checked for color-blind separation on the card color.
+
+## Current status
+- (Dec 28, 2026) Page added with one real day (Dec 27, 31 min). How data.json gets updated each night is still being set up.

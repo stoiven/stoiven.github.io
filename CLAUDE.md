@@ -23,4 +23,5 @@ Steven's side-project site, served at stoiven.com by GitHub Pages from `main` (C
 - Tab icon is Steven's cat (`assets/favicon*`, `apple-touch-icon.png`), linked with `?v=3`. Bump the version when an icon changes; browsers cache tab icons hard.
 
 ## Current status
+- (Dec 28, 2026) Third project added: piano/ (Piano Progress). See piano/CLAUDE.md.
 - (Dec 21, 2026) Two projects live: retirement-planner, grocery-deals (first edition 2026-12-19). Last repo change: tidy into assets/, old /retirement redirect removed (planner lives at /retirement-planner/). Setup and home-page decisions from the original site-building chat saved above.

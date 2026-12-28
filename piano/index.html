@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:dark;background:#20392f">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Piano progress</title>
+<meta name="theme-color" content="#20392f">
+<link rel="icon" href="/assets/favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<meta name="description" content="Steven's piano practice, recorded by a Jamcorder: minutes per day and session, pieces, streak and Certificate of Merit progress.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#20392f;--panel:rgba(28,48,40,.82);--panel2:rgba(28,48,40,.9);--rule:rgba(255,232,160,.18);--ink:#f3eedb;--muted:#cfd8c4;--faint:#aebdab;--moon:#f2c25b;--title:#fff4d4;--s1:#35b386;--s2:#c4922a;--s3:#8a8cf2;--key:#e9e4d4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito",ui-rounded,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;margin:0;line-height:1.1;font-weight:600;color:var(--title)}
+h1{font-size:clamp(32px,5.2vw,52px);line-height:1.05}
+h2{font-size:clamp(22px,3vw,28px)}
+a{color:var(--moon)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:15px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover{color:var(--ink)}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#2b4a5e 0%,#3e6a63 45%,#20392f 100%)}.scene svg{position:absolute;width:100%;inset:0;height:100%;opacity:.45}
+.hero,main,footer{position:relative;z-index:2}.hero{padding-bottom:28px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:end;padding:8px 0 18px}
+.sub{color:var(--muted);font-size:17px;margin:12px 0 0;max-width:60ch}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fig{background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:12px 14px}
+.fig b{display:block;font:700 30px/1.1 "Fraunces",Georgia,serif}
+.fig span{color:var(--muted);font-size:14px}
+.fig small{display:block;color:var(--faint);font-size:13px;margin-top:2px}
+#scene{display:block;width:100%;height:auto}
+.modebar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--panel2);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:18px 0 0;font-size:15px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;color:var(--muted);background:none;border:0;padding:0 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--moon);color:#13261e;font-weight:600}
+button:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+section{padding:36px 0;border-top:1px solid var(--rule)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin-bottom:16px}
+.head p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:16px}
+svg text{font-family:"Nunito",system-ui,sans-serif}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;font-size:15px}
+.row .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.bar{height:14px;background:#ffffff0d;border-radius:7px;overflow:hidden;position:relative}
+.bar>div{height:100%;border-radius:7px;background:var(--moon)}
+.bar .tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);border-radius:1px}
+.piece{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1.3fr) 6em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.piece:last-child{border-bottom:0}
+.piece h3{font-size:16px;font-family:"Nunito",system-ui,sans-serif;font-weight:600}
+.piece p{margin:2px 0 0;font-size:13px;color:var(--faint)}
+.piece .tot{text-align:right;font:700 20px/1 "Fraunces",Georgia,serif}
+.piece .tot small{display:block;font:400 13px "Nunito",system-ui,sans-serif;color:var(--faint);margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#13261e;background:var(--moon);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:2px}
+.spark{width:100%;height:36px;display:block}
+.cm{display:grid;gap:18px}
+.cm h3{font-size:17px;font-family:"Nunito",system-ui,sans-serif;font-weight:600;margin-bottom:8px}
+.cm .lines{display:grid;gap:6px}
+.cm .row{grid-template-columns:6.5em minmax(0,1fr) 3.5em;font-size:14px;color:var(--muted)}
+.big{font:700 clamp(40px,6vw,64px)/1 "Fraunces",Georgia,serif;color:var(--moon)}
+.note{color:var(--faint);font-size:13px;margin:10px 0 0}
+.log h3{font-size:18px;margin-bottom:10px}
+.log ul{margin:6px 0 0;padding-left:20px}
+.log li{margin:2px 0}
+.sess{display:grid;gap:10px;margin:12px 0}
+.sess div{border-left:3px solid var(--s1);padding:2px 0 2px 12px}
+.sess div:nth-child(2){border-color:var(--s2)}.sess div:nth-child(3){border-color:var(--s3)}
+.sess b{font-weight:600}
+details{margin-top:14px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule)}
+.scroll{overflow-x:auto;max-height:340px}
+#tip{position:fixed;pointer-events:none;background:rgba(18,34,29,.97);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.45;color:var(--ink);max-width:240px;z-index:9;opacity:0;transition:opacity .1s}
+#tip b{font-weight:600}
+#tip .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;color:var(--faint);font-size:14px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.piece{grid-template-columns:minmax(0,1fr) 5em}.piece .spark{grid-column:1/-1;grid-row:2}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.5em}.fig b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="inset:0;height:100%"><defs><radialGradient id="moon"><stop offset="0" stop-color="#fffbe8"/><stop offset=".55" stop-color="#fff1c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c2" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff3c8" stop-opacity=".45"/><stop offset=".35" stop-color="#ffe9a8" stop-opacity=".16"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><radialGradient id="moonface" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#fffdf2"/><stop offset=".7" stop-color="#fbefc8"/><stop offset="1" stop-color="#efdca6"/></radialGradient><radialGradient id="fly"><stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient></defs>
+<circle class="tw" style="animation-delay:0s" cx="90" cy="70" r="1.4" fill="#fff8e0"/><circle class="tw" style="animation-delay:1.2s" cx="230" cy="140" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:0.5s" cx="380" cy="60" r="1.6" fill="#fff8e0"/><circle class="tw" style="animation-delay:2s" cx="520" cy="180" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:0.8s" cx="660" cy="90" r="1.3" fill="#fff8e0"/><circle class="tw" style="animation-delay:1.6s" cx="800" cy="40" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:0.3s" cx="930" cy="160" r="1.5" fill="#fff8e0"/><circle class="tw" style="animation-delay:2.4s" cx="1010" cy="60" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:1s" cx="1330" cy="90" r="1.4" fill="#fff8e0"/><circle class="tw" style="animation-delay:0.6s" cx="1400" cy="220" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:1.8s" cx="300" cy="260" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:2.2s" cx="860" cy="250" r="1.2" fill="#fff8e0"/><circle class="tw" style="animation-delay:1.4s" cx="1260" cy="300" r="1" fill="#fff8e0"/><circle class="tw" style="animation-delay:0.9s" cx="140" cy="330" r="1.2" fill="#fff8e0"/><g transform="translate(1160 150)"><circle r="190" fill="url(#halo)"/><mask id="cres"><circle r="58" fill="#fff"/><circle cx="30" cy="-14" r="52" fill="#000"/></mask><g mask="url(#cres)"><circle r="58" fill="url(#moonface)"/><g fill="#e3d3a4" opacity=".6"><circle cx="-26" cy="-8" r="8"/><circle cx="-14" cy="24" r="6"/><circle cx="-36" cy="18" r="4"/><circle cx="-6" cy="40" r="4.5"/><circle cx="-40" cy="-22" r="3.5"/></g></g></g>
+<g fill="#24443c" opacity=".9"><path d="M0 560 Q120 420 240 540 Q330 400 450 530 Q560 380 680 520 Q800 420 900 540 Q1020 400 1140 530 Q1260 420 1440 520 V900 H0Z"/></g>
+<g fill="#17302a"><path d="M0 680 Q90 560 180 660 Q260 540 360 650 Q470 560 560 670 Q680 560 780 680 Q900 580 1000 670 Q1110 570 1220 680 Q1330 590 1440 660 V900 H0Z"/></g>
+<g fill="#0f231e"><path d="M-20 900 L60 600 L140 900Z M110 900 L190 650 L270 900Z M1300 900 L1370 620 L1440 900Z M1200 900 L1270 680 L1340 900Z"/></g>
+<g><circle class="ff" style="animation-delay:0s" cx="180" cy="620" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:0.8s" cx="320" cy="700" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:1.6s" cx="520" cy="610" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:0.4s" cx="700" cy="720" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:2.1s" cx="880" cy="640" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:1.2s" cx="1040" cy="700" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:0.6s" cx="1220" cy="610" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:2.5s" cx="1350" cy="720" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:1.9s" cx="260" cy="500" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:0.3s" cx="1120" cy="520" r="14" fill="url(#fly)"/><circle class="ff" style="animation-delay:2.8s" cx="620" cy="520" r="14" fill="url(#fly)"/></g></svg></div>
+<div class="hero">
+  <div class="wrap">
+    <nav><a href="/">← stoiven.com</a><span id="updated" style="color:var(--faint)"></span></nav>
+    <div class="top">
+      <div>
+        <h1 id="headline">Piano progress</h1>
+        <p class="sub" id="subline">Every minute my Jamcorder records, sorted into sessions and pieces each night.</p>
+      </div>
+      <div class="figs" id="figs"></div>
+    </div>
+    <svg id="scene" role="img" aria-label="Recent days drawn as piano keys, brighter for more practice"></svg>
+    <div class="modebar" id="modebar" hidden>
+      <span id="modetext"></span>
+      <span class="seg" role="group" aria-label="Data shown">
+        <button id="m-sample" aria-pressed="true">With sample days</button>
+        <button id="m-real" aria-pressed="false">Real log only</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <div class="head">
+      <div><h2>Minutes each day, by session</h2><p id="dailyNote">Each bar is one day. Up to three sessions stack on top of each other, and the band marks my 45 to 60 minute goal.</p></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Session 1</span><span><i style="background:var(--s2)"></i>Session 2</span><span><i style="background:var(--s3)"></i>Session 3</span></div>
+    </div>
+    <div class="card"><svg id="daily" style="width:100%;height:280px;display:block"></svg></div>
+    <details><summary>Show as a table</summary><div class="scroll"><table id="dailyTable"></table></div></details>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <div class="head"><div><h2>Week by week</h2><p>Total minutes, Monday to Sunday. The tick marks 45 minutes a day.</p></div></div>
+      <div class="rows" id="weeks"></div>
+    </div>
+    <div>
+      <div class="head"><div><h2>Practice calendar</h2><p id="streakNote"></p></div></div>
+      <div class="card"><svg id="cal" style="width:100%;height:180px;display:block"></svg></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><div><h2>Where the time goes</h2><p>Minutes on each piece over the last 8 weeks, with each week's trend.</p></div></div>
+    <div class="card" id="pieces"></div>
+  </section>
+
+  <section>
+    <div class="head"><div><h2>Certificate of Merit, Level 7</h2><p id="cmNote"></p></div></div>
+    <div class="grid2">
+      <div class="card cm" id="cm"></div>
+      <div class="card">
+        <div class="big" id="weeksLeft"></div>
+        <p style="margin:6px 0 0;color:var(--muted)" id="weeksLeftText"></p>
+        <p class="note">Readiness and memorized are my own estimates, updated when I report them. Minutes come from the recordings.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="log">
+    <div class="head"><div><h2>Latest log entry</h2></div></div>
+    <div class="card" id="latest"></div>
+  </section>
+</main>
+
+<footer><div class="wrap">Recorded on a Jamcorder, summarized each night, and published from <span id="srcname">data.json</span>. <a href="/">Back to stoiven.com</a></div></footer>
+<div id="tip" role="status"></div>
+
+<script id="embedded" type="application/json"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const nice = d => MON[d.getMonth()] + ' ' + d.getDate();
+const SC = ['var(--s1)', 'var(--s2)', 'var(--s3)'];
+const NS = 'http://www.w3.org/2000/svg';
+const RANGE = 56;
+const CM7 = ['Bach BWV 936', 'Kuhlau Sonatina', 'Chopin Raindrop', 'Minsky'];
+
+let DATA = null, mode = 'sample', DAYS = [];
+const today = new Date(); today.setHours(0, 0, 0, 0);
+
+const tip = $('tip');
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let x = ev.clientX + 14, y = ev.clientY + 14;
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => tip.style.opacity = 0;
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function hover(node, html) {
+  node.addEventListener('pointermove', ev => showTip(html(), ev));
+  node.addEventListener('pointerleave', hideTip);
+}
+
+/* ---------- sample days, only to show the layout while the real log is short ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function sampleDay(date) {
+  const r = rng(Number(ymd(date).replace(/-/g, '')));
+  const wknd = date.getDay() === 0 || date.getDay() === 6;
+  if (r() > (wknd ? 0.6 : 0.88)) return null;
+  const n = wknd ? 1 : (x => x < .35 ? 1 : x < .8 ? 2 : 3)(r());
+  const starts = ['13:30', '18:00', '21:30'];
+  const pool = [['Chopin Raindrop', 5], ['Kuhlau Sonatina', 3], ['Bach BWV 936', 3], ['Minsky', date >= new Date(2026, 11, 14) ? 4 : 1], ['Liebestraum', 2], ["Giorno's Theme", 2], ["You've Got a Friend in Me", 2], ['Pretender', 1]];
+  const sessions = [];
+  for (let i = 0; i < n; i++) {
+    const total = Math.round((wknd ? 12 : 15) + r() * (wknd ? 14 : 22));
+    const pieces = []; let left = total;
+    if (i === 0 && r() < .6) { const w = 3 + Math.round(r() * 3); pieces.push({ piece: 'Scales and Hanon', minutes: w }); left -= w; }
+    const k = 1 + Math.floor(r() * 3), used = new Set();
+    for (let j = 0; j < k && left > 2; j++) {
+      let sum = pool.reduce((a, p) => a + (used.has(p[0]) ? 0 : p[1]), 0), x = r() * sum, pick = pool[0][0];
+      for (const p of pool) { if (used.has(p[0])) continue; x -= p[1]; if (x <= 0) { pick = p[0]; break; } }
+      used.add(pick);
+      const m = j === k - 1 ? left : Math.max(3, Math.round(left * (.35 + r() * .3)));
+      pieces.push({ piece: pick, minutes: m }); left -= m;
+    }
+    sessions.push({ start: starts[i], minutes: pieces.reduce((a, p) => a + p.minutes, 0), pieces });
+  }
+  return { date: ymd(date), total: sessions.reduce((a, s) => a + s.minutes, 0), sessions, sample: true };
+}
+
+function buildDays() {
+  const real = new Map((DATA.days || []).map(d => [d.date, d]));
+  const out = [];
+  for (let i = RANGE - 1; i >= 0; i--) {
+    const d = addDays(today, -i), key = ymd(d);
+    let day = real.get(key) || null;
+    if (!day && mode === 'sample' && i > 0) day = sampleDay(d);
+    const sessions = day ? day.sessions || [] : [];
+    const total = day ? (day.total ?? sessions.reduce((a, s) => a + (s.minutes || 0), 0)) : 0;
+    out.push({ key, d, total, sessions, sample: !!(day && day.sample), real: real.has(key), notes: day && day.notes });
+  }
+  DAYS = out;
+}
+
+/* ---------- headline and key figures ---------- */
+function sum(a) { return a.reduce((x, y) => x + y, 0); }
+function streaks() {
+  let cur = 0, best = 0, run = 0;
+  for (const d of DAYS) { run = d.total > 0 ? run + 1 : 0; best = Math.max(best, run); }
+  for (let i = DAYS.length - 1; i >= 0; i--) {
+    if (DAYS[i].total > 0) cur++; else if (i === DAYS.length - 1) continue; else break;
+  }
+  return { cur, best };
+}
+function renderTop() {
+  const last7 = DAYS.slice(-7), prev7 = DAYS.slice(-14, -7);
+  const m7 = sum(last7.map(d => d.total)), p7 = sum(prev7.map(d => d.total));
+  const played = last7.filter(d => d.total > 0);
+  const sess7 = sum(last7.map(d => d.sessions.length));
+  const avg = played.length ? Math.round(m7 / played.length) : 0;
+  const goal = DATA.goal?.min_per_day || 45;
+  const st = streaks();
+  $('headline').textContent = m7 ? `${m7} minutes at the piano in the last 7 days` : 'No practice logged in the last 7 days yet';
+  const diff = p7 ? Math.round((m7 - p7) / p7 * 100) : null;
+  $('subline').textContent = played.length
+    ? `${played.length} of 7 days played, about ${avg} minutes on each of them${diff === null ? '.' : `, ${diff >= 0 ? 'up' : 'down'} ${Math.abs(diff)}% on the week before.`}`
+    : 'The nightly recap fills this in from the Jamcorder.';
+  const figs = [
+    [m7 + ' min', 'last 7 days', diff === null ? 'first week logged' : `${diff >= 0 ? '+' : '−'}${Math.abs(m7 - p7)} min vs the week before`],
+    [avg + ' min', 'per practice day', `goal ${goal} to ${DATA.goal?.max_per_day || 60}`],
+    [st.cur + (st.cur === 1 ? ' day' : ' days'), 'current streak', `longest ${st.best} in 8 weeks`],
+    [String(sess7), sess7 === 1 ? 'session this week' : 'sessions this week', played.length ? `${(sess7 / played.length).toFixed(1)} per practice day` : '']
+  ];
+  $('figs').innerHTML = figs.map(f => `<div class="fig"><b>${esc(f[0])}</b><span>${esc(f[1])}</span><small>${esc(f[2])}</small></div>`).join('');
+  const upd = DATA.updated ? parse(DATA.updated) : null;
+  $('updated').textContent = upd ? 'Updated ' + nice(upd) : '';
+  const realCount = (DATA.days || []).length;
+  const mb = $('modebar');
+  if (realCount < 14) {
+    mb.hidden = false;
+    $('modetext').textContent = mode === 'sample'
+      ? `Only ${realCount} real ${realCount === 1 ? 'day is' : 'days are'} logged so far, so the other days are sample data, drawn fainter, to show how the page fills in.`
+      : `Showing only the ${realCount} real ${realCount === 1 ? 'day' : 'days'} in the log.`;
+  } else mb.hidden = true;
+  $('m-sample').setAttribute('aria-pressed', mode === 'sample');
+  $('m-real').setAttribute('aria-pressed', mode === 'real');
+}
+
+function dayTip(d) {
+  const head = `<b>${WD[d.d.getDay()]} ${nice(d.d)}</b>${d.sample ? ' · sample' : ''}<br>`;
+  if (!d.total) return head + (d.key === ymd(today) ? 'Today, not logged yet' : 'No practice');
+  return head + `${d.total} min in ${d.sessions.length} ${d.sessions.length === 1 ? 'session' : 'sessions'}<br>` +
+    d.sessions.map((s, i) => `<span class="dot" style="background:${SC[i] || SC[2]}"></span>${s.start ? esc(s.start) + ', ' : 'Session ' + (i + 1) + ', '}${esc(s.minutes)} min`).join('<br>');
+}
+
+/* ---------- hero: recent days as piano keys under a night forest ---------- */
+function drawScene() {
+  const svg = $('scene'), W = svg.clientWidth || 800;
+  const H = Math.round(Math.max(170, Math.min(280, W * .24)));
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+  svg.innerHTML = `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1813"/><stop offset="1" stop-color="#173528"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#f2c25b" stop-opacity=".55"/><stop offset="1" stop-color="#f2c25b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d4"/><stop offset="1" stop-color="#f2c25b"/></linearGradient></defs>`;
+  const kb = H * .62, top = H - kb - 14;
+  const n = W < 600 ? 14 : 21, days = DAYS.slice(-n), pad = 14, kw = (W - pad * 2) / n;
+  el('rect', { x: pad - 6, y: top - 6, width: W - pad * 2 + 12, height: kb + 12, rx: 10, fill: 'rgba(10,22,18,.75)' }, svg);
+  days.forEach((d, i) => {
+    const x = pad + i * kw, a = Math.min(1, d.total / 60);
+    if (d.total) el('ellipse', { cx: x + kw / 2, cy: top, rx: kw * 1.2, ry: kb * .5 * (.4 + a), fill: 'url(#glow)', opacity: d.sample ? .35 : .9 }, svg);
+    const g = el('g', { tabindex: 0, 'aria-label': `${nice(d.d)}: ${d.total} minutes` }, svg);
+    el('rect', { x: x + 1, y: top, width: kw - 2, height: kb, rx: 4, fill: d.total ? 'url(#lit)' : '#d8d3c2', opacity: d.total ? (d.sample ? .35 + a * .35 : .55 + a * .45) : .28 }, g);
+    const fs = Math.max(11, Math.min(15, kw * .32));
+    if (d.total) { const t = el('text', { x: x + kw / 2, y: top + kb - 28, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 600, fill: '#13261e' }, g); t.textContent = d.total; }
+    const t2 = el('text', { x: x + kw / 2, y: top + kb - 10, 'text-anchor': 'middle', 'font-size': Math.max(11, fs - 2), fill: d.total ? '#33493f' : '#aebdab' }, g);
+    t2.textContent = kw > 30 ? WD[d.d.getDay()].slice(0, kw > 44 ? 3 : 1) : d.d.getDate();
+    hover(g, () => dayTip(d));
+  });
+  days.forEach((d, i) => {
+    const pos = (i + 1) % 7;
+    if (i === n - 1 || pos === 3 || pos === 0) return;
+    el('rect', { x: pad + (i + 1) * kw - kw * .3, y: top, width: kw * .6, height: kb * .5, rx: 3, fill: '#0b1712', 'pointer-events': 'none' }, svg);
+  });
+  const lab = el('text', { x: pad, y: top - 14, 'font-size': 13, fill: '#cfd8c4' }, svg);
+  lab.textContent = `Last ${n} days, one key each. Brighter keys mean more minutes.`;
+}
+
+/* ---------- daily stacked bars ---------- */
+function drawDaily() {
+  const svg = $('daily'), W = svg.clientWidth || 800, H = 280, ml = 34, mr = 6, mt = 10, mb = 26;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
+  const max = Math.max(90, ...DAYS.map(d => d.total)), ymax = Math.ceil(max / 30) * 30;
+  const y = v => mt + (H - mt - mb) * (1 - v / ymax), band = (W - ml - mr) / DAYS.length, bw = Math.max(2, band - 2);
+  const g1 = DATA.goal?.min_per_day || 45, g2 = DATA.goal?.max_per_day || 60;
+  el('rect', { x: ml, y: y(g2), width: W - ml - mr, height: y(g1) - y(g2), fill: '#f2c25b', opacity: .08 }, svg);
+  for (let v = 0; v <= ymax; v += 30) {
+    el('line', { x1: ml, x2: W - mr, y1: y(v), y2: y(v), stroke: 'rgba(255,232,160,.14)', 'stroke-width': 1 }, svg);
+    const t = el('text', { x: ml - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#aebdab' }, svg); t.textContent = v;
+  }
+  const gl = el('text', { x: W - mr - 4, y: y(g2) - 5, 'text-anchor': 'end', 'font-size': 12, fill: '#cfd8c4' }, svg); gl.textContent = `goal ${g1}–${g2} min`;
+  DAYS.forEach((d, i) => {
+    const x = ml + i * band + (band - bw) / 2;
+    let acc = 0;
+    d.sessions.forEach((s, j) => {
+      const h = y(acc) - y(acc + s.minutes);
+      el('rect', { x, y: y(acc + s.minutes) + (j ? 1 : 0), width: bw, height: Math.max(1, h - (j ? 2 : 1)), rx: Math.min(3, bw / 2), fill: SC[j] || SC[2], opacity: d.sample ? .4 : 1 }, svg);
+      acc += s.minutes;
+    });
+    if (d.d.getDay() === 1 || i === 0) {
+      const t = el('text', { x: ml + i * band, y: H - 8, 'font-size': 12, fill: '#aebdab' }, svg); t.textContent = nice(d.d);
+    }
+    const hit = el('rect', { x: ml + i * band, y: mt, width: band, height: H - mt - mb, fill: 'transparent' }, svg);
+    hover(hit, () => dayTip(d));
+  });
+  $('dailyTable').innerHTML = '<thead><tr><th>Date</th><th>Total</th><th>Session 1</th><th>Session 2</th><th>Session 3</th></tr></thead><tbody>' +
+    DAYS.slice().reverse().filter(d => d.total).map(d => `<tr><td>${esc(nice(d.d))}${d.sample ? ' (sample)' : ''}</td><td>${d.total}</td>${[0, 1, 2].map(j => `<td>${d.sessions[j] ? esc(d.sessions[j].minutes) : ''}</td>`).join('')}</tr>`).join('') + '</tbody>';
+}
+
+/* ---------- weeks ---------- */
+function weeksOf() {
+  const out = [];
+  let start = addDays(today, -((today.getDay() + 6) % 7));
+  for (let w = 0; w < 8; w++) {
+    const s = addDays(start, -7 * w), e = addDays(s, 6);
+    const ds = DAYS.filter(d => d.d >= s && d.d <= e);
+    out.push({ s, e, mins: sum(ds.map(d => d.total)), days: ds.filter(d => d.total).length, sess: sum(ds.map(d => d.sessions.length)), cur: w === 0, sample: ds.some(d => d.sample) });
+  }
+  return out;
+}
+function renderWeeks() {
+  const ws = weeksOf(), goal = (DATA.goal?.min_per_day || 45) * 7, max = Math.max(goal * 1.15, ...ws.map(w => w.mins));
+  $('weeks').innerHTML = ws.map(w => `<div class="row" title="${w.days} days, ${w.sess} sessions"><span>${w.cur ? 'This week' : 'Week of ' + esc(nice(w.s))}</span>
+    <div class="bar"><div style="width:${(w.mins / max * 100).toFixed(1)}%;opacity:${w.sample ? .55 : 1}"></div><span class="tick" style="left:${(goal / max * 100).toFixed(1)}%"></span></div>
+    <span class="val">${w.mins} min</span></div>`).join('');
+}
+
+/* ---------- calendar ---------- */
+function drawCal() {
+  const svg = $('cal'), W = svg.clientWidth || 500, cols = 8, rows = 7, ml = 36, mt = 20;
+  const cell = Math.min(22, (W - ml) / cols - 4), gap = 4, H = mt + rows * (cell + gap);
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px'; svg.innerHTML = '';
+  const firstMon = addDays(today, -((today.getDay() + 6) % 7) - 7 * (cols - 1));
+  ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'].forEach((l, r) => { const t = el('text', { x: 0, y: mt + r * (cell + gap) + cell * .75, 'font-size': 12, fill: '#aebdab' }, svg); t.textContent = l; });
+  const byKey = new Map(DAYS.map(d => [d.key, d]));
+  for (let c = 0; c < cols; c++) {
+    const lab = el('text', { x: ml + c * (cell + gap), y: 12, 'font-size': 11, fill: '#aebdab' }, svg);
+    const wd = addDays(firstMon, 7 * c); lab.textContent = c % 2 ? '' : nice(wd);
+    for (let r = 0; r < rows; r++) {
+      const d = addDays(firstMon, 7 * c + r); if (d > today) continue;
+      const day = byKey.get(ymd(d)) || { d, total: 0, sessions: [], key: ymd(d) };
+      const a = day.total ? .25 + Math.min(1, day.total / 60) * .75 : 0;
+      const rect = el('rect', { x: ml + c * (cell + gap), y: mt + r * (cell + gap), width: cell, height: cell, rx: 4, fill: day.total ? '#f2c25b' : '#ffffff10', 'fill-opacity': day.total ? (day.sample ? a * .5 : a) : 1 }, svg);
+      if (ymd(d) === ymd(today)) rect.setAttribute('stroke', '#cfd8c4');
+      hover(rect, () => dayTip(day));
+    }
+  }
+  const st = streaks();
+  $('streakNote').textContent = `Current streak ${st.cur} ${st.cur === 1 ? 'day' : 'days'}, longest ${st.best}. Brighter squares mean longer days.`;
+}
+
+/* ---------- pieces ---------- */
+function renderPieces() {
+  const ws = weeksOf().reverse(), totals = new Map(), weekly = new Map(), lastPlayed = new Map(), guess = new Set();
+  for (const d of DAYS) for (const s of d.sessions) for (const p of s.pieces || []) {
+    const k = p.piece; totals.set(k, (totals.get(k) || 0) + p.minutes); lastPlayed.set(k, d.d);
+    if (p.guess) guess.add(k);
+    const wi = ws.findIndex(w => d.d >= w.s && d.d <= w.e);
+    if (!weekly.has(k)) weekly.set(k, Array(ws.length).fill(0));
+    if (wi >= 0) weekly.get(k)[wi] += p.minutes;
+  }
+  const all = sum([...totals.values()]);
+  const list = [...totals.entries()].sort((a, b) => b[1] - a[1]);
+  if (!list.length) { $('pieces').innerHTML = '<p style="color:var(--muted);margin:0">No pieces logged yet.</p>'; return; }
+  $('pieces').innerHTML = list.map(([k, v], i) => `<div class="piece"><div><h3>${esc(k)}${CM7.includes(k) ? '<span class="tag">CM7</span>' : ''}</h3>
+    <p>${Math.round(v / all * 100)}% of the time · last played ${esc(nice(lastPlayed.get(k)))}${guess.has(k) ? ' · some minutes are the recap\'s best guess' : ''}</p></div>
+    <svg class="spark" data-i="${i}" aria-label="Weekly minutes on ${esc(k)}"></svg><div class="tot">${v}<small>min</small></div></div>`).join('');
+  document.querySelectorAll('#pieces .spark').forEach(svg => {
+    const [k] = list[+svg.dataset.i], vals = weekly.get(k), W = svg.clientWidth || 200, H = 36, m = Math.max(1, ...vals);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const bw = W / vals.length;
+    vals.forEach((v, i) => {
+      const h = v ? Math.max(2, (H - 4) * v / m) : 1;
+      const r = el('rect', { x: i * bw + 2, y: H - h, width: bw - 4, height: h, rx: 2, fill: v ? '#f2c25b' : '#ffffff18', opacity: ws[i].sample && mode === 'sample' ? .6 : 1 }, svg);
+      const bg = el('rect', { x: i * bw, y: 0, width: bw, height: H, fill: 'transparent' }, svg);
+      hover(bg, () => `<b>${esc(k)}</b><br>${ws[i].cur ? 'This week' : 'Week of ' + esc(nice(ws[i].s))}: ${v} min`);
+    });
+  });
+}
+
+/* ---------- CM7 ---------- */
+function renderCM() {
+  const cm = DATA.cm7 || { pieces: [] }, target = cm.target ? parse(cm.target) : null;
+  const recent = new Map();
+  for (const d of DAYS.slice(-14)) for (const s of d.sessions) for (const p of s.pieces || []) recent.set(p.piece, (recent.get(p.piece) || 0) + p.minutes);
+  $('cm').innerHTML = cm.pieces.map(p => `<div><h3>${esc(p.title || p.piece)}</h3><div class="lines">
+    <div class="row"><span>Ready</span><div class="bar"><div style="width:${+p.ready || 0}%"></div></div><span class="val">${esc(p.ready ?? '?')}%</span></div>
+    <div class="row"><span>Memorized</span><div class="bar"><div style="width:${+p.memorized || 0}%;background:var(--s1)"></div></div><span class="val">${p.memorized == null ? 'not yet' : esc(p.memorized) + '%'}</span></div>
+    <div class="row"><span>Last 14 days</span><span style="color:var(--ink)">${recent.get(p.piece) || 0} min</span><span></span></div></div></div>`).join('');
+  const asOf = cm.pieces.map(p => p.as_of).filter(Boolean).sort().pop();
+  $('cmNote').textContent = `Four pieces, all memorized, by March 2027.${asOf ? ' Estimates as of ' + nice(parse(asOf)) + '.' : ''}`;
+  if (target) {
+    const days = Math.max(0, Math.round((target - today) / 864e5));
+    $('weeksLeft').textContent = Math.floor(days / 7) + ' weeks';
+    const avg = cm.pieces.length ? Math.round(sum(cm.pieces.map(p => +p.ready || 0)) / cm.pieces.length) : 0;
+    const low = cm.pieces.slice().sort((a, b) => (a.ready || 0) - (b.ready || 0))[0];
+    $('weeksLeftText').textContent = `until ${nice(target)}, ${target.getFullYear()}. Average readiness is ${avg}%, and ${low ? low.piece + ' has the furthest to go' : ''}.`;
+  }
+}
+
+/* ---------- latest entry ---------- */
+function renderLatest() {
+  const real = (DATA.days || []).slice().sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  if (!real) { $('latest').innerHTML = '<p style="margin:0;color:var(--muted)">No entries yet.</p>'; return; }
+  const d = parse(real.date), ss = real.sessions || [];
+  const total = real.total ?? sum(ss.map(s => s.minutes));
+  $('latest').innerHTML = `<h3>${WD[d.getDay()]}, ${esc(nice(d))} · ${esc(total)} min</h3>
+    <div class="sess">${ss.map((s, i) => `<div><b>${s.start ? esc(s.start) : 'Session ' + (i + 1)}</b>, ${esc(s.minutes)} min: ${(s.pieces || []).map(p => esc(p.piece) + ' ' + esc(p.minutes) + (p.guess ? ' (guess)' : '')).join(', ')}</div>`).join('')}</div>
+    ${real.notes?.well?.length ? `<p style="margin:10px 0 0"><b>Went well</b></p><ul>${real.notes.well.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    ${real.notes?.fix?.length ? `<p style="margin:10px 0 0"><b>Fix next</b></p><ul>${real.notes.fix.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+}
+
+function render() {
+  buildDays(); renderTop(); drawScene(); drawDaily(); renderWeeks(); drawCal(); renderPieces(); renderCM(); renderLatest();
+}
+let lastW = 0;
+const ro = new ResizeObserver(() => { const w = document.body.clientWidth; if (DATA && w !== lastW) { lastW = w; drawScene(); drawDaily(); drawCal(); renderPieces(); } });
+$('m-sample').addEventListener('click', () => { mode = 'sample'; render(); });
+$('m-real').addEventListener('click', () => { mode = 'real'; render(); });
+
+async function load() {
+  try {
+    const r = await fetch('data.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error(r.status);
+    DATA = await r.json();
+  } catch (e) {
+    const t = $('embedded').textContent.trim();
+    DATA = t ? JSON.parse(t) : { days: [], cm7: { pieces: [] } };
+  }
+  if ((DATA.days || []).length >= 14) mode = 'real';
+  render();
+  ro.observe(document.body);
+}
+load();
+}
+</script>
+</body>
+</html>
