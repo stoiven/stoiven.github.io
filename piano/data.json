@@ -1,14 +1,41 @@
 {
   "version": 1,
   "updated": "2026-12-28",
-  "goal": { "min_per_day": 45, "max_per_day": 60 },
+  "goal": {
+    "min_per_day": 45,
+    "max_per_day": 60
+  },
   "cm7": {
     "target": "2027-03-01",
     "pieces": [
-      { "piece": "Bach BWV 936", "title": "Bach, Short Prelude in D (BWV 936)", "ready": 90, "memorized": 100, "as_of": "2026-12-24" },
-      { "piece": "Kuhlau Sonatina", "title": "Kuhlau, Sonatina Op. 20 No. 1, Allegro", "ready": 95, "memorized": 100, "as_of": "2026-12-24" },
-      { "piece": "Chopin Raindrop", "title": "Chopin, \"Raindrop\" Prelude", "ready": 80, "memorized": 80, "as_of": "2026-12-24" },
-      { "piece": "Minsky", "title": "Minsky, Sentimental Thoughts", "ready": 10, "memorized": null, "as_of": "2026-12-24" }
+      {
+        "piece": "Bach BWV 936",
+        "title": "Bach, Short Prelude in D (BWV 936)",
+        "ready": 90,
+        "memorized": 100,
+        "as_of": "2026-12-24"
+      },
+      {
+        "piece": "Kuhlau Sonatina",
+        "title": "Kuhlau, Sonatina Op. 20 No. 1, Allegro",
+        "ready": 95,
+        "memorized": 100,
+        "as_of": "2026-12-24"
+      },
+      {
+        "piece": "Chopin Raindrop",
+        "title": "Chopin, \"Raindrop\" Prelude",
+        "ready": 80,
+        "memorized": 80,
+        "as_of": "2026-12-24"
+      },
+      {
+        "piece": "Minsky",
+        "title": "Minsky, Sentimental Thoughts",
+        "ready": 10,
+        "memorized": null,
+        "as_of": "2026-12-24"
+      }
     ]
   },
   "days": [
@@ -20,17 +47,113 @@
           "start": null,
           "minutes": 31,
           "pieces": [
-            { "piece": "Chopin Raindrop", "minutes": 13 },
-            { "piece": "You've Got a Friend in Me", "minutes": 10 },
-            { "piece": "Kuhlau Sonatina", "minutes": 3 },
-            { "piece": "Bach BWV 936", "minutes": 2 },
-            { "piece": "Scales and Hanon", "minutes": 3, "guess": true }
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 13
+            },
+            {
+              "piece": "You've Got a Friend in Me",
+              "minutes": 10
+            },
+            {
+              "piece": "Kuhlau Sonatina",
+              "minutes": 3
+            },
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 2
+            },
+            {
+              "piece": "Scales and Hanon",
+              "minutes": 3,
+              "guess": true
+            }
           ]
         }
       ],
       "notes": {
-        "well": ["Kuhlau and Bach played start to finish with no long pauses."],
-        "fix": ["Chopin: going from bar 2 into bar 3 from memory.", "Start Minsky."]
+        "well": [
+          "Kuhlau and Bach played start to finish with no long pauses."
+        ],
+        "fix": [
+          "Chopin: going from bar 2 into bar 3 from memory.",
+          "Start Minsky."
+        ]
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "total": 53,
+      "sessions": [
+        {
+          "start": "13:34",
+          "minutes": 34,
+          "pieces": [
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 3
+            },
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 17
+            },
+            {
+              "piece": "Scales and Hanon",
+              "minutes": 6
+            },
+            {
+              "piece": "Sight reading",
+              "minutes": 3
+            },
+            {
+              "piece": "Minsky",
+              "minutes": 5
+            }
+          ]
+        },
+        {
+          "start": "18:58",
+          "minutes": 18,
+          "pieces": [
+            {
+              "piece": "You've Got a Friend in Me",
+              "minutes": 8
+            },
+            {
+              "piece": "Kuhlau Sonatina",
+              "minutes": 1,
+              "guess": true
+            },
+            {
+              "piece": "Unrecognized",
+              "minutes": 1
+            },
+            {
+              "piece": "Minsky",
+              "minutes": 8
+            }
+          ]
+        },
+        {
+          "start": "22:05",
+          "minutes": 1,
+          "pieces": [
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 1
+            }
+          ]
+        }
+      ],
+      "notes": {
+        "well": [
+          "Three sessions, 53 minutes in all, just past the 50-minute goal.",
+          "Minsky in two of the three sessions, about 12 minutes in total."
+        ],
+        "fix": [
+          "Minsky, one small section at a time, slowly enough to play it without long stops.",
+          "Chopin, from bar 2 into bar 3 from memory."
+        ]
       }
     }
   ]
