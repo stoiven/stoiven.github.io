@@ -7,7 +7,7 @@ Steven's side-project site, served at stoiven.com by GitHub Pages from `main` (C
 - Every page must read well on phone AND web.
 - Dark mode, night-forest look. Every project page uses the same theme as the home page (`index.html`). Do not introduce a new look.
 - `grocery-deals/_tools/build.py` copies the `<div class="scene">...</svg></div>` block out of `index.html`. If you edit the home page, keep that block intact or the grocery build breaks.
-- Don't commit or push unless asked. Weekly grocery runs open a PR for Steven to merge.
+- Don't commit or push unless asked. Exception: piano/ changes, Steven said (Dec 28) to push straight to main without asking. Weekly grocery runs open a PR for Steven to merge.
 - Keep the home page project list and README.md in sync when a project is added or renamed.
 
 ## Setup (done, Dec 2026)
