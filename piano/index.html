@@ -71,6 +71,7 @@ svg text{font-family:"Nunito",system-ui,sans-serif}
 .sess div{border-left:3px solid var(--s1);padding:2px 0 2px 12px}
 .sess div:nth-child(2){border-color:var(--s2)}.sess div:nth-child(3){border-color:var(--s3)}
 .sess b{font-weight:600}
+.lg{margin:8px 0 2px}#latest ul{margin:2px 0 6px}
 details{margin-top:14px;color:var(--muted);font-size:14px}
 summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
@@ -406,12 +407,17 @@ function renderCM() {
 function renderLatest() {
   const real = (DATA.days || []).slice().sort((a, b) => a.date < b.date ? 1 : -1)[0];
   if (!real) { $('latest').innerHTML = '<p style="margin:0;color:var(--muted)">No entries yet.</p>'; return; }
-  const d = parse(real.date), ss = real.sessions || [];
+  const ss = real.sessions || [];
   const total = real.total ?? sum(ss.map(s => s.minutes));
-  $('latest').innerHTML = `<h3>${WD[d.getDay()]}, ${esc(nice(d))} · ${esc(total)} min</h3>
-    <div class="sess">${ss.map((s, i) => `<div><b>${s.start ? esc(s.start) : 'Session ' + (i + 1)}</b>, ${esc(s.minutes)} min: ${(s.pieces || []).map(p => esc(p.piece) + ' ' + esc(p.minutes) + (p.guess ? ' (guess)' : '')).join(', ')}</div>`).join('')}</div>
-    ${real.notes?.well?.length ? `<p style="margin:10px 0 0"><b>Went well</b></p><ul>${real.notes.well.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-    ${real.notes?.fix?.length ? `<p style="margin:10px 0 0"><b>Fix next</b></p><ul>${real.notes.fix.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
+  const t12 = t => { const [h, m] = t.split(':').map(Number); return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM'); };
+  const pc = p => (p.guess ? 'Looks like ' + p.piece.charAt(0).toLowerCase() + p.piece.slice(1) : esc(p.piece)) + ' (' + esc(p.minutes) + ' min)';
+  const multi = ss.length > 1 || ss.some(s => s.start);
+  const notes = [...(real.notes?.well || []), ...(real.notes?.fix || []).map(n => 'Fix next: ' + n)];
+  $('latest').innerHTML = `<h3>Date: ${esc(real.date)}</h3>
+    <p class="lg"><b>Total playing time:</b> ${esc(total)} min</p>
+    <p class="lg"><b>Per piece:</b></p>
+    ${ss.map((s, i) => (multi ? `<p class="lg"><b>Session ${i + 1}${s.start ? ', ' + esc(t12(s.start)) : ''}:</b> ${esc(s.minutes)} min</p>` : '') + `<ul>${(s.pieces || []).map(p => `<li>${pc(p)}</li>`).join('')}</ul>`).join('')}
+    ${notes.length ? `<p class="lg"><b>Notes:</b></p><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}`;
 }
 
 function render() {

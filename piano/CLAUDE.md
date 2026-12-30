@@ -17,3 +17,4 @@ Steven's piano practice page. `index.html` is plain HTML/JS and never needs edit
 ## Current status
 - (Dec 28, 2026) Page added with one real day (Dec 27, 31 min). Nightly data push from the Doc set up the same day.
 - (Dec 29, 2026) Removed all sample data. Also: streak shows last played date, empty weeks hidden, phone chart labels thinned. Checked at phone width.
+- (Dec 30, 2026) "Latest log entry" card now mirrors the Google Doc format (Date, Total playing time, Per piece bullets, Notes with "Fix next:" inline).
