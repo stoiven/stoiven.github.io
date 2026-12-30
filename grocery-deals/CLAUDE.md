@@ -37,3 +37,4 @@ Friday chosen because Safeway and Grocery Outlet ads reset Wednesday, H Mart and
 
 ## Current status
 - (Dec 21, 2026) One edition published: 2026-12-19. Next edition: Fri Dec 25 (the tasks run every Friday).
+- (Dec 21, 2026) build.py now shows week-over-week unit-price moves: ▲/▼ % chips in the table and a "What changed" section, only when a previous edition exists and for the same store + product (a swapped product never counts). First visible on the Dec 26 edition. Tested with a fake second edition; the live page is unchanged apart from CSS. Ideas next: price history sparkline per item, add Safeway.

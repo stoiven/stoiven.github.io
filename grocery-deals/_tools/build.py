@@ -53,8 +53,25 @@ def img(label, cls="ph"):
 
 FLAG = {"web": "", "rcpt": '<sup title="From my receipt">R</sup>', "est": '<sup title="My receipt price, pack size assumed">E</sup>'}
 
-def render(ed, editions, is_landing):
+def moves(ed, prev):
+    """Unit-price changes vs the previous edition for the same item, store and product."""
+    if not prev:
+        return {}
+    old = {(i["label"], o["store"], o["product"]): o["price"] / o["qty"] for i in prev["items"] for o in i["offers"]}
+    out = {}
+    for i in ed["items"]:
+        for o in i["offers"]:
+            was = old.get((i["label"], o["store"], o["product"]))
+            if was:
+                now = o["price"] / o["qty"]
+                pct = (now - was) / was * 100
+                if abs(pct) >= 1:
+                    out[(i["label"], o["store"])] = dict(label=i["label"], unit=i["unit"], store=o["store"], product=o["product"], was=was, now=now, pct=pct)
+    return out
+
+def render(ed, editions, is_landing, prev=None):
     items = analyse(ed)
+    mv = moves(ed, prev)
     stores = ed["stores"]
     compared = [i for i in items if i["compared"]]
     top = sorted(compared, key=lambda i: -i["save"])
@@ -78,7 +95,9 @@ def render(ed, editions, is_landing):
                 cells.append('<td class="na">—</td>'); continue
             best = i["compared"] and any(o is w for w in i["winners"])
             tip = e(o["product"] + (f' · {o["note"]}' if o["note"] else ""))
-            cells.append(f'<td{" class=best" if best else ""} title="{tip}"><b>{money(o["unit_price"])}</b>{FLAG[o["src"]]}<span>{e(o["product"])}</span></td>')
+            m = mv.get((i["label"], s))
+            chg = f' <i class="mv {"up" if m["pct"] > 0 else "dn"}" title="Was {money(m["was"])} last week">{"▲" if m["pct"] > 0 else "▼"}{abs(m["pct"]):.0f}%</i>' if m else ""
+            cells.append(f'<td{" class=best" if best else ""} title="{tip}"><b>{money(o["unit_price"])}</b>{FLAG[o["src"]]}{chg}<span>{e(o["product"])}</span></td>')
         rows.append(f'<tr><th scope="row"><div class="it">{img(i["label"], "th")}<div>{e(i["label"])}<small>per {e(i["unit"])}</small></div></div></th>{"".join(cells)}</tr>')
 
     store_cards = []
@@ -91,6 +110,20 @@ def render(ed, editions, is_landing):
         store_cards.append(f'<section class="panel store"><h3>{e(s)} <span class="pill">{wins.get(s,0)} cheapest</span></h3><p class="muted src">Prices from {e(SOURCE.get(s,""))}.</p>{body}</section>')
 
     nd = "".join(f'<li><b>{e(n["item"])}</b> at {e(n["store"])}: <q>{e(n["claim"])}</q><span>{e(n["verdict"])}</span></li>' for n in ed.get("not_deals", []))
+
+    moved = sorted(mv.values(), key=lambda m: -abs(m["pct"]))[:10]
+    moves_html = ""
+    if prev:
+        if moved:
+            lis = "".join(
+                f'<li><b>{e(m["label"])}</b> at {e(m["store"])}: <span class="mvl {"up" if m["pct"] > 0 else "dn"}">{"▲ up" if m["pct"] > 0 else "▼ down"} {abs(m["pct"]):.0f}%</span> '
+                f'<em>{money(m["was"])} to {money(m["now"])}/{e(m["unit"])}</em></li>' for m in moved)
+            body = f'<ul class="sl moves">{lis}</ul>'
+        else:
+            body = '<p class="muted">Nothing I track moved by 1% or more.</p>'
+        moves_html = (f'<h2 id="moves"><small>Week over week</small>What changed since {e(nice_date(prev["date"]))}</h2>'
+                      f'<section class="panel">{body}<p class="muted src">Only the same product at the same store is compared, so a swapped product never shows as a price move.</p></section>')
+    moves_toc = '<a href="#moves">What changed</a>' if prev else ""
 
     credits = "".join(
         f'<li>{e(l)}: <a href="{e(IMAGES[l]["page"])}">{e(IMAGES[l]["by"])}</a>, {e(IMAGES[l]["license"])}</li>'
@@ -130,7 +163,7 @@ h2{{font:600 26px "Fraunces",Georgia,serif;color:var(--title);margin:48px 0 14px
 table{{border-collapse:collapse;width:100%;min-width:980px;font-size:14px}}th,td{{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--edge)}}
 thead th{{position:sticky;top:0;z-index:2;background:#1b3029;box-shadow:0 1px 0 var(--edge);color:var(--accent2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}}
 thead th:first-child{{left:0;z-index:3}}tbody th{{color:var(--title);font-weight:700;min-width:200px;position:sticky;left:0;background:#1d332b;z-index:1}}.it{{display:flex;gap:10px;align-items:center}}tbody th small{{display:block;color:var(--soft);font-weight:400;font-size:12px}}
-td b{{font-size:15px}}td span{{display:block;color:var(--soft);font-size:11.5px;line-height:1.35;margin-top:2px}}td sup{{color:var(--accent);font-weight:700;margin-left:2px}}td.na{{color:rgba(207,216,196,.35)}}
+td b{{font-size:15px}}td span{{display:block;color:var(--soft);font-size:11.5px;line-height:1.35;margin-top:2px}}td sup{{color:var(--accent);font-weight:700;margin-left:2px}}i.mv{{font:700 11px "Nunito";font-style:normal;white-space:nowrap}}i.mv.up,.mvl.up{{color:var(--bad)}}i.mv.dn,.mvl.dn{{color:var(--accent2)}}.mvl{{font-weight:700}}ul.moves em{{margin-left:auto;white-space:nowrap}}td.na{{color:rgba(207,216,196,.35)}}
 td.best{{background:rgba(242,194,91,.16);box-shadow:inset 3px 0 0 var(--accent)}}td.best b{{color:var(--accent)}}
 .legend{{font-size:13px;color:var(--soft);margin:10px 4px 0}}.legend sup{{color:var(--accent);font-weight:700}}
 .stores{{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}}.store h3{{margin:0;font:600 20px "Fraunces",Georgia,serif;color:var(--title);display:flex;justify-content:space-between;align-items:center;gap:8px}}
@@ -148,15 +181,16 @@ footer{{text-align:center;color:var(--soft);font-size:14px;padding:20px 20px 36p
 <p class="kicker">SF Grocery Price Check · {e(nice_date(ed['date']))}</p>
 <h1>{e(" vs ".join(stores[:4]))} (+{len(stores)-4} more): who's actually cheapest this week</h1>
 <p class="lede">The things I buy over and over, pulled from a couple of years of my own receipts, priced across the San Francisco stores I shop at and compared by unit price. Prices checked {e(ed['checked'])}.</p>
-<nav class="toc"><a href="#tldr">TL;DR</a><a href="#table">Side by side</a><a href="#stores">By store</a><a href="#notdeals">Not really a deal</a><a href="#reset">When prices reset</a><a href="#how">How this works</a><a href="#archive">Past weeks</a></nav>
+<nav class="toc"><a href="#tldr">TL;DR</a><a href="#table">Side by side</a>{moves_toc}<a href="#stores">By store</a><a href="#notdeals">Not really a deal</a><a href="#reset">When prices reset</a><a href="#how">How this works</a><a href="#archive">Past weeks</a></nav>
 
 <h2 id="tldr"><small>TL;DR</small>Biggest wins this week</h2>
 <div class="deals">{tldr}</div>
 
 <h2 id="table"><small>Side by side</small>Every staple, every store</h2>
 <div class="wrap"><table><thead><tr><th scope="col">Item</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-<p class="legend">Highlighted = cheapest per unit. <sup>R</sup> = from my own recent receipt. <sup>E</sup> = my receipt price with a typical pack size assumed. Everything else is the store's own website. Hover a cell for details.</p>
+<p class="legend">Highlighted = cheapest per unit. <sup>R</sup> = from my own recent receipt. <sup>E</sup> = my receipt price with a typical pack size assumed. Everything else is the store's own website. Hover a cell for details.{" ▲▼ = change in unit price since last week." if prev else ""}</p>
 
+{moves_html}
 <h2 id="stores"><small>By store</small>Where each store wins</h2>
 <div class="stores">{"".join(store_cards)}</div>
 
@@ -186,10 +220,11 @@ footer{{text-align:center;color:var(--soft);font-size:14px;padding:20px 20px 36p
 def main():
     eds = sorted((json.load(open(p, encoding="utf-8")) for p in glob.glob(os.path.join(GD, "editions", "*.json"))), key=lambda d: d["date"], reverse=True)
     dates = [d["date"] for d in eds]
-    for ed in eds:
+    for k, ed in enumerate(eds):
+        prev = eds[k + 1] if k + 1 < len(eds) else None
         os.makedirs(os.path.join(GD, ed["date"]), exist_ok=True)
-        open(os.path.join(GD, ed["date"], "index.html"), "w", encoding="utf-8").write(render(ed, dates, False))
-    open(os.path.join(GD, "index.html"), "w", encoding="utf-8").write(render(eds[0], dates, True))
+        open(os.path.join(GD, ed["date"], "index.html"), "w", encoding="utf-8").write(render(ed, dates, False, prev))
+    open(os.path.join(GD, "index.html"), "w", encoding="utf-8").write(render(eds[0], dates, True, eds[1] if len(eds) > 1 else None))
     print("built", dates)
 
 if __name__ == "__main__":
