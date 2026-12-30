@@ -435,6 +435,7 @@ async function load() {
     const t = $('embedded').textContent.trim();
     DATA = t ? JSON.parse(t) : { days: [], cm7: { pieces: [] } };
   }
+  (DATA.days || []).forEach(d => (d.sessions || []).forEach(x => (x.pieces || []).forEach(p => { if (p.piece === 'Unrecognized') p.piece = 'Sight reading or unrecognized'; })));
   render();
   ro.observe(document.body);
 }
