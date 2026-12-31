@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "goal": {
     "min_per_day": 45,
     "max_per_day": 60
@@ -73,11 +73,12 @@
       ],
       "notes": {
         "well": [
-          "Kuhlau and Bach played start to finish with no long pauses."
+          "Kuhlau and Bach played start to finish with no long pauses.",
+          "Chopin stopped after bar 2 at first, then 13 more minutes on it."
         ],
         "fix": [
-          "Chopin: going from bar 2 into bar 3 from memory.",
-          "Start Minsky."
+          "Chopin, going from bar 2 into bar 3 from memory.",
+          "start Minsky."
         ]
       }
     },
@@ -198,6 +199,57 @@
         ],
         "fix": [
           "start with Minsky, section 1, hands separately, memorizing as you go."
+        ]
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "total": 55,
+      "sessions": [
+        {
+          "start": "11:27",
+          "minutes": 13,
+          "pieces": [
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 13
+            }
+          ]
+        },
+        {
+          "start": "19:59",
+          "minutes": 41,
+          "pieces": [
+            {
+              "piece": "Scales and Hanon",
+              "minutes": 6
+            },
+            {
+              "piece": "Minsky",
+              "minutes": 17
+            },
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 7
+            },
+            {
+              "piece": "Unrecognized",
+              "minutes": 3
+            },
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 8
+            }
+          ]
+        }
+      ],
+      "notes": {
+        "well": [
+          "Minsky got 17 minutes, up from 10 the day before and past its 15-minute daily target."
+        ],
+        "fix": [
+          "Minsky, section 1, hands separately, a few bars at a time, memorizing as you go. Its longest stretch (9 min) had 59 long pauses.",
+          "Chopin, mark the bars you can't play from memory yet."
         ]
       }
     }
