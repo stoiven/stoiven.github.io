@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "goal": {
     "min_per_day": 45,
     "max_per_day": 60
@@ -250,6 +250,56 @@
         "fix": [
           "Minsky, section 1, hands separately, a few bars at a time, memorizing as you go. Its longest stretch (9 min) had 59 long pauses.",
           "Chopin, mark the bars you can't play from memory yet."
+        ]
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "total": 55,
+      "sessions": [
+        {
+          "start": null,
+          "minutes": 55,
+          "pieces": [
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 8
+            },
+            {
+              "piece": "Minsky",
+              "minutes": 16
+            },
+            {
+              "piece": "Scales and Hanon",
+              "minutes": 10
+            },
+            {
+              "piece": "Unrecognized",
+              "minutes": 4
+            },
+            {
+              "piece": "You've Got a Friend in Me",
+              "minutes": 3,
+              "guess": true
+            },
+            {
+              "piece": "Kuhlau Sonatina",
+              "minutes": 3
+            },
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 12
+            }
+          ]
+        }
+      ],
+      "notes": {
+        "well": [
+          "Minsky got 16 minutes, past its 15-minute daily target for the second day in a row.",
+          "Checked off: Minsky, Technique, Other CM piece."
+        ],
+        "fix": [
+          "Minsky, section 1, hands separately, a few bars at a time, memorizing as you go. Its longest stretch (6 min) had 61 long pauses."
         ]
       }
     }
