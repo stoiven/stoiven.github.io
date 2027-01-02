@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "goal": {
     "min_per_day": 45,
     "max_per_day": 60
@@ -300,6 +300,57 @@
         ],
         "fix": [
           "Minsky, section 1, hands separately, a few bars at a time, memorizing as you go. Its longest stretch (6 min) had 61 long pauses."
+        ]
+      }
+    },
+    {
+      "date": "2027-01-01",
+      "total": 39,
+      "sessions": [
+        {
+          "start": null,
+          "minutes": 39,
+          "pieces": [
+            {
+              "piece": "Chopin Raindrop",
+              "minutes": 9
+            },
+            {
+              "piece": "Bach BWV 936",
+              "minutes": 1
+            },
+            {
+              "piece": "Pretender or Liebestraum",
+              "minutes": 3,
+              "guess": true
+            },
+            {
+              "piece": "Unrecognized",
+              "minutes": 3
+            },
+            {
+              "piece": "Kuhlau Sonatina",
+              "minutes": 5,
+              "guess": true
+            },
+            {
+              "piece": "Scales and Hanon",
+              "minutes": 17
+            },
+            {
+              "piece": "You've Got a Friend in Me",
+              "minutes": 1,
+              "guess": true
+            }
+          ]
+        }
+      ],
+      "notes": {
+        "well": [
+          "Chopin: the longest stretch (9 min) had 10 long pauses, down from 19 in the longest one the day before (10 min)."
+        ],
+        "fix": [
+          "start with Minsky, section 1, hands separately, a few bars at a time, memorizing as you go."
         ]
       }
     }
